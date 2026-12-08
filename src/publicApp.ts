@@ -49,7 +49,6 @@ import { parseWaterRight } from './wrLinks'
 import { placeSourceMessage, wellIds } from './coPlace'
 import { spotRows, featuresAt, fillSpotReport, formatSpot, spotCamera, spotHitBox, SPOT_LOOKUP_STATUS, type SpotFeature } from './spotReport'
 import {
-  HARDINESS_ATTRIBUTION,
   HARDINESS_DISCLAIMER,
   HARDINESS_LAYER_ID,
   hardinessCopy,
@@ -118,7 +117,8 @@ import {
   waterRefreshPlan,
   type GridTile,
 } from './viewportPersist'
-import { elevationLine, fetchElevationFeet, handleMapError, slopeLegendVisible } from './elevation'
+import { elevationLine, fetchElevationFeet, handleMapError } from './elevation'
+import { layerMenuTitle, mapLegendSections, sidebarNote, type LegendSwatch } from './mapLegend'
 import { clampPercent, defaultOpacityPercent, paintOpacity } from './overlayOpacity'
 import {
   changeLabel,
@@ -164,15 +164,6 @@ import {
   type NearbyTransfer,
 } from './transfersNearby'
 
-interface LegendSwatch {
-  label: string
-  color: string
-  shape?: 'circle' | 'square' | 'outline'
-  stroke?: string
-  opacity?: number
-  small?: boolean
-  mark?: 'dashed' | 'dotted'
-}
 interface LayerStyle {
   type: 'circle' | 'fill' | 'line' | 'symbol'
   minzoom?: number
@@ -517,7 +508,7 @@ function setBasemap(which: string) {
     item.checked = item.value === id
   })
   syncManagerRaster()
-  syncAccessLegend()
+  syncMapLegend()
   const imagery = document.getElementById('imagery-controls')
   if (imagery) imagery.hidden = id !== 'satellite'
 }
@@ -799,46 +790,6 @@ function nestId(layerId: string): string {
   return ''
 }
 
-function layerSubLabel(layer: RegistryLayer): string {
-  if (layer.id.endsWith('-pou')) return 'where water may be used'
-  if (layer.id.endsWith('-pods')) return 'where water is taken'
-  return ''
-}
-
-/** Unit and access checkboxes use a short label. The registry title stays the official program name. */
-function huntingCheckboxLabel(layer: RegistryLayer): string | null {
-  if (layer.sourceLayer === 'hunt' || layer.sourceLayer === 'access') return 'Hunting units'
-  return null
-}
-
-function layerSourceLine(layer: RegistryLayer): string {
-  if (layer.sourceLayer === 'sagegrouse') return 'Source: Bureau of Land Management'
-  if (layer.sourceLayer === 'winter' && layer.attribution) return `Source: ${layer.attribution}`
-  if (layer.id === HARDINESS_LAYER_ID) return `Source: ${HARDINESS_ATTRIBUTION}`
-  return ''
-}
-
-function layerHint(layer: RegistryLayer): string {
-  if (layer.id.endsWith('-pou')) return 'Land a water right is allowed to cover.'
-  if (layer.id.endsWith('-pods')) return 'Where that right takes water from a stream, ditch, or well.'
-  if (layer.id.endsWith('-basins')) return 'Boundaries the state uses to administer water.'
-  if (layer.id.endsWith('-public-land')) return 'BLM is the Bureau of Land Management.'
-  if (layer.id.endsWith('-easements')) return 'A recorded agreement that limits development on the land.'
-  if (layer.id === 'nfhl-flood') return 'Flood maps from the Federal Emergency Management Agency.'
-  if (layer.id === 'ssurgo-soils') return 'Soil types from the U.S. Department of Agriculture.'
-  if (layer.id === 'usgs-hillshade') return 'Shading that shows ridges and canyons.'
-  if (layer.id === HARDINESS_LAYER_ID) return 'Average annual extreme minimum temperature, by half-zone. The zones load when this is turned on.'
-  if (layer.sourceLayer === 'canals') return 'Dashed lines from zoom 11. Dotted lines are pipelines. Names appear as you zoom in.'
-  if (layer.id === GAUGE_LAYER_ID) return 'Stream gauges in this view, from about zoom 7. Data from the U.S. Geological Survey.'
-  if (layer.sourceLayer === 'hunt') return 'Hunting unit outlines. The unit number shows as you zoom in.'
-  if (layer.sourceLayer === 'sagegrouse') return 'Greater sage-grouse habitat on Bureau of Land Management and Forest Service land. Priority is the strongest habitat. General is seasonal or year-round habitat outside priority areas. Important habitat connects priority areas in Idaho.'
-  if (layer.sourceLayer === 'winter') return 'Where this species gathers in a typical winter. The line is the wildlife agency map. It is not a hunting regulation.'
-  if (layer.id === 'id-access') return 'Access Yes!. Idaho Fish and Game private-land hunting access.'
-  if (layer.id === 'co-trust') return 'State trust land access. Colorado state land open for public hunting and fishing.'
-  if (layer.id === 'mt-block') return "Block Management. Montana's private-land hunting access."
-  if (layer.sourceLayer === 'manager') return 'Who manages the land: Bureau of Land Management, Forest Service, state, or private.'
-  return ''
-}
 
 function initialChecked(layer: RegistryLayer): boolean {
   const fallback = layer.defaultOn || (stage2Fixture() && STAGE2_ON.has(layer.id))
@@ -985,9 +936,7 @@ function appendGroupLayers(body: HTMLElement, groupId: string) {
       input.addEventListener('change', () => {
         setLayerVisible(layer.id, input.checked)
         writeHash()
-        syncSlopeLegend()
-        syncHardinessLegend()
-        syncAccessLegend()
+        syncMapLegend()
         syncGroupMaster(groupId)
         syncOverlayOpacity(layer.id)
         if (layer.service?.dataset === 'plss' || layer.service?.dataset === 'canals' || layer.service?.dataset === 'hunt' || layer.service?.dataset === 'access' || layer.service?.dataset === 'gauges') {
@@ -995,49 +944,20 @@ function appendGroupLayers(body: HTMLElement, groupId: string) {
         }
       })
       const count = layer.count == null ? '' : ` (${layer.count.toLocaleString('en-US')})`
-      const short = huntingCheckboxLabel(layer)
+      const menuTitle = layerMenuTitle(layer)
       const name = document.createElement('span')
       name.className = 'layer-name'
-      name.textContent = `${short || layer.title}${count}`
-      if (short) noteControl(input, layer.title)
-      const subText = layerSubLabel(layer)
-      if (subText) {
-        const sub = document.createElement('span')
-        sub.className = 'layer-sublabel'
-        sub.textContent = subText
-        name.append(sub)
-      }
-      row.append(input)
-      if (layer.legend[0]) row.append(swatchMark(layer.legend[0]))
-      row.append(name)
+      name.textContent = `${menuTitle}${count}`
+      if (menuTitle !== layer.title) noteControl(input, layer.title)
+      row.append(input, name)
       block.append(row)
       if (groupId === 'terrain') mountOpacityControl(block, layer, input)
-      if (layer.legend.length > 1) {
-        const extra = document.createElement('div')
-        extra.className = 'swatch-row'
-        for (const swatch of layer.legend) {
-          const item = document.createElement('span')
-          item.className = 'swatch-key'
-          const swatchName = document.createElement('span')
-          swatchName.textContent = swatch.label
-          item.append(swatchMark(swatch), swatchName)
-          extra.append(item)
-        }
-        block.append(extra)
-      }
-      const hintText = layerHint(layer)
+      const hintText = sidebarNote(layer)
       if (hintText) {
         const hint = document.createElement('p')
         hint.className = 'fine'
         hint.textContent = hintText
         block.append(hint)
-      }
-      const sourceText = layerSourceLine(layer)
-      if (sourceText) {
-        const source = document.createElement('p')
-        source.className = 'fine'
-        source.textContent = sourceText
-        block.append(source)
       }
     }
     const nest = document.getElementById(nestId(layer.id))
@@ -1134,9 +1054,7 @@ function renderToggles() {
     section.append(details)
   }
   host.append(section)
-  mountSlopeLegend()
-  mountHardinessLegend()
-  mountAccessLegend()
+  syncMapLegend()
   for (const id of ['filters-slot', 'imagery-slot']) {
     const slot = document.getElementById(id)
     if (!slot) continue
@@ -1190,9 +1108,7 @@ function mountGroupMaster(groupId: string, body: HTMLElement) {
       setLayerVisible(box.dataset.layer || '', on)
     }
     writeHash()
-    syncSlopeLegend()
-    syncHardinessLegend()
-    syncAccessLegend()
+    syncMapLegend()
     syncGroupMaster(groupId)
     syncOverlayOpacity()
     void refreshViewportLayers()
@@ -1218,122 +1134,105 @@ function syncLayerVisibility() {
     const on = allowed && (input ? input.checked : layer.defaultOn)
     map.setLayoutProperty(paintId, 'visibility', on ? 'visible' : 'none')
   }
-  syncSlopeLegend()
+  syncMapLegend()
   syncHardinessLayer()
-  syncAccessLegend()
   syncOverlayOpacity()
 }
 
-function syncSlopeLegend() {
-  const legend = document.getElementById('slope-legend')
-  if (!(legend instanceof HTMLElement)) return
-  const input = document.querySelector<HTMLInputElement>('input[type="checkbox"][data-layer="usgs-slope"]')
-  legend.hidden = !slopeLegendVisible(!!input?.checked)
-}
+let hardinessNote = ''
 
-function syncAccessLegend() {
-  const legend = document.getElementById('access-legend')
-  if (!(legend instanceof HTMLElement)) return
-  legend.hidden = !managersShown()
-}
-
-/** Land-manager colors on the map. Hidden until that layer is on. */
-function mountAccessLegend() {
-  const wrap = document.getElementById('map-wrap')
-  const layer = registry.layers.find(item => item.id === 'blm-sma')
-  const existing = document.getElementById('access-legend')
-  if (!wrap || !layer || !layerPublished(layer) || !layerMatchesState(layer.state, selectedStateId())) {
-    existing?.remove()
-    return
+function legendLayerOn(): Set<string> {
+  const on = new Set<string>()
+  const selected = selectedStateId()
+  for (const layer of registry.layers) {
+    if (!layerMatchesState(layer.state, selected) || !layerPublished(layer)) continue
+    if (layer.id === MANAGER_LAYER_ID) {
+      if (managersShown()) on.add(layer.id)
+      continue
+    }
+    const input = document.querySelector<HTMLInputElement>(`input[type="checkbox"][data-layer="${CSS.escape(layer.id)}"]`)
+    if (input ? input.checked : layer.defaultOn) on.add(layer.id)
   }
-  const figure = existing instanceof HTMLElement ? existing : document.createElement('figure')
-  figure.id = 'access-legend'
-  figure.className = 'access-legend'
-  figure.replaceChildren()
-  const caption = document.createElement('figcaption')
-  caption.textContent = 'Land manager'
+  return on
+}
+
+function renderLegendSection(section: ReturnType<typeof mapLegendSections>[number]): HTMLElement {
+  const block = document.createElement('section')
+  block.className = 'map-legend-section'
+  if (section.single) {
+    const row = document.createElement('p')
+    row.className = 'map-legend-title map-legend-single'
+    const name = document.createElement('span')
+    name.textContent = section.entries[0].label
+    const mark = swatchMark(section.entries[0].swatch)
+    mark.setAttribute('aria-hidden', 'true')
+    row.append(mark, name)
+    block.append(row)
+    return block
+  }
+  const title = document.createElement('p')
+  title.className = 'map-legend-title'
+  title.textContent = section.title
+  block.append(title)
   const list = document.createElement('ul')
-  for (const swatch of layer.legend) {
+  if (section.columns > 1) list.className = 'map-legend-grid'
+  for (const entry of section.entries) {
     const item = document.createElement('li')
-    const swatchName = document.createElement('span')
-    swatchName.textContent = swatch.label
-    item.append(swatchMark(swatch), swatchName)
+    const name = document.createElement('span')
+    name.textContent = entry.label
+    const mark = swatchMark(entry.swatch)
+    mark.setAttribute('aria-hidden', 'true')
+    item.append(mark, name)
     list.append(item)
   }
-  const note = document.createElement('p')
-  note.className = 'fine'
-  note.textContent = 'Bureau of Land Management'
-  figure.append(caption, list, note)
-  if (!figure.isConnected) wrap.append(figure)
-  syncAccessLegend()
+  block.append(list)
+  for (const text of section.notes) {
+    const note = document.createElement('p')
+    note.className = 'fine'
+    note.dataset.legendNote = section.id
+    note.textContent = text
+    block.append(note)
+  }
+  return block
 }
 
-/** Small slope ramp on the map. Hidden until Slope is on. */
-function mountSlopeLegend() {
+/** One key on the map. A ticked layer adds its entries. Unticking removes them. */
+function syncMapLegend() {
   const wrap = document.getElementById('map-wrap')
-  const layer = registry.layers.find(item => item.id === 'usgs-slope')
-  const existing = document.getElementById('slope-legend')
-  if (!wrap || !layer || !layerPublished(layer) || !layerMatchesState(layer.state, selectedStateId())) {
-    existing?.remove()
+  if (!wrap) return
+  const sections = mapLegendSections(registry.layers, legendLayerOn())
+  let figure = document.getElementById('map-legend')
+  if (!sections.length) {
+    if (figure instanceof HTMLElement) figure.hidden = true
     return
   }
-  const figure = existing instanceof HTMLElement ? existing : document.createElement('figure')
-  figure.id = 'slope-legend'
-  figure.className = 'slope-legend'
-  figure.replaceChildren()
-  const caption = document.createElement('figcaption')
-  caption.textContent = 'Slope'
-  const list = document.createElement('ul')
-  for (const swatch of layer.legend) {
-    const item = document.createElement('li')
-    item.append(swatchMark(swatch), document.createTextNode(swatch.label))
-    list.append(item)
+  if (!(figure instanceof HTMLElement)) {
+    figure = document.createElement('figure')
+    figure.id = 'map-legend'
+    figure.className = 'map-legend'
+    const details = document.createElement('details')
+    const summary = document.createElement('summary')
+    summary.textContent = 'Key'
+    const body = document.createElement('div')
+    body.className = 'map-legend-body'
+    body.tabIndex = 0
+    body.setAttribute('role', 'region')
+    body.setAttribute('aria-label', 'Map key')
+    details.append(summary, body)
+    figure.append(details)
+    details.open = window.innerWidth > 768
+    figure.addEventListener('wheel', event => event.stopPropagation())
+    figure.addEventListener('pointerdown', event => event.stopPropagation())
+    wrap.append(figure)
   }
-  const note = document.createElement('p')
-  note.className = 'fine'
-  note.textContent = 'U.S. Geological Survey'
-  figure.append(caption, list, note)
-  if (!figure.isConnected) wrap.append(figure)
-  syncSlopeLegend()
-}
-
-function syncHardinessLegend() {
-  const legend = document.getElementById('zone-legend')
-  if (!(legend instanceof HTMLElement)) return
-  const input = document.querySelector<HTMLInputElement>(`input[data-layer="${HARDINESS_LAYER_ID}"]`)
-  legend.hidden = !input?.checked
-}
-
-/** Half-zone ramp on the map. Hidden until Plant hardiness zones is turned on. */
-function mountHardinessLegend() {
-  const wrap = document.getElementById('map-wrap')
-  const layer = registry.layers.find(item => item.id === HARDINESS_LAYER_ID)
-  const existing = document.getElementById('zone-legend')
-  if (!wrap || !layer || !layerPublished(layer) || !layerMatchesState(layer.state, selectedStateId())) {
-    existing?.remove()
-    return
-  }
-  const figure = existing instanceof HTMLElement ? existing : document.createElement('figure')
-  figure.id = 'zone-legend'
-  figure.className = 'zone-legend'
-  figure.replaceChildren()
-  const caption = document.createElement('figcaption')
-  caption.textContent = 'Plant hardiness'
-  const list = document.createElement('ul')
-  for (const swatch of layer.legend) {
-    const item = document.createElement('li')
-    item.append(swatchMark(swatch), document.createTextNode(swatch.label))
-    list.append(item)
-  }
-  const note = document.createElement('p')
-  note.className = 'fine'
-  note.textContent = HARDINESS_DISCLAIMER
-  const cite = document.createElement('p')
-  cite.className = 'fine'
-  cite.textContent = HARDINESS_ATTRIBUTION
-  figure.append(caption, list, note, cite)
-  if (!figure.isConnected) wrap.append(figure)
-  syncHardinessLegend()
+  figure.hidden = false
+  const body = figure.querySelector('.map-legend-body')
+  if (!(body instanceof HTMLElement)) return
+  const scroll = body.scrollTop
+  body.replaceChildren(...sections.map(renderLegendSection))
+  body.scrollTop = scroll
+  const zoneNote = body.querySelector<HTMLElement>(`[data-legend-note="${HARDINESS_LAYER_ID}"]`)
+  if (zoneNote && hardinessNote) zoneNote.textContent = hardinessNote
 }
 
 function hardinessChecked(): boolean {
@@ -1401,7 +1300,8 @@ function mountHardiness(): Promise<boolean> {
 
 function syncHardinessLayer() {
   if (!mapLive) return
-  syncHardinessLegend()
+  if (!hardinessChecked()) hardinessNote = ''
+  syncMapLegend()
   if (!hardinessChecked()) {
     hideZonePopup()
     for (const [paintId, owner] of paintOf) {
@@ -1412,10 +1312,12 @@ function syncHardinessLayer() {
   }
   void mountHardiness().then(ok => {
     if (!ok) {
-      const note = document.querySelector('#zone-legend .fine')
-      if (note && hardinessChecked()) note.textContent = `The zones did not load. ${HARDINESS_DISCLAIMER}`
+      hardinessNote = `The zones did not load. ${HARDINESS_DISCLAIMER}`
+      const note = document.querySelector<HTMLElement>(`[data-legend-note="${HARDINESS_LAYER_ID}"]`)
+      if (note && hardinessChecked()) note.textContent = hardinessNote
       return
     }
+    hardinessNote = ''
     const on = hardinessChecked()
     for (const [paintId, owner] of paintOf) {
       if (owner.id !== HARDINESS_LAYER_ID || !map.getLayer(paintId)) continue

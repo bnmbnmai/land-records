@@ -771,7 +771,7 @@
       "defaultOn": true,
       "legend": [
         {
-          "label": "Administrative basin",
+          "label": "Water district",
           "color": "#64748b",
           "shape": "outline"
         }
@@ -4874,7 +4874,7 @@
       "defaultOn": true,
       "legend": [
         {
-          "label": "Administrative basin",
+          "label": "Water right area",
           "color": "#64748b",
           "shape": "outline"
         }
@@ -6152,7 +6152,7 @@
         "ready": true,
         "legend": [
           {
-            "label": "Unit",
+            "label": "Game management unit",
             "color": "#9a3412",
             "shape": "outline"
           }
@@ -6272,7 +6272,7 @@
         "ready": true,
         "legend": [
           {
-            "label": "Unit",
+            "label": "Game management unit",
             "color": "#9a3412",
             "shape": "outline"
           }
@@ -6392,7 +6392,7 @@
         "ready": true,
         "legend": [
           {
-            "label": "District",
+            "label": "Hunting district",
             "color": "#9a3412",
             "shape": "outline"
           }
@@ -6512,7 +6512,7 @@
         "ready": true,
         "legend": [
           {
-            "label": "Unit",
+            "label": "Mule deer unit",
             "color": "#9a3412",
             "shape": "outline"
           }
