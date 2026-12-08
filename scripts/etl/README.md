@@ -200,3 +200,5 @@ Keep this README + the root README in sync with actual steps and data vintage.
 ## Nightly activity collectors
 
 `event-collectors/` holds IDWR collectors for the public activity log (transfers, new applications, permits, legal notices). They write JSON Lines that match `docs/events-contract.md`. Run them with `scripts/etl/run_nightly_events.sh` on the collect host (recommended: 06:15 America/Boise, not during the 19:45–21:30 data-shop window). The first permit run seeds a seen-id list and emits no historical permits. Do not publish `fixtures/events/example.jsonl`.
+
+Area activity, including those filings and the other dated notices, is built with `node --experimental-strip-types scripts/etl/build_activity.ts`. Run it weekly, and again after the nightly event build. It does not install a cron job. See [docs/activity.md](../../docs/activity.md).
