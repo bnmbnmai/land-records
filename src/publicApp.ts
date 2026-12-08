@@ -5,7 +5,17 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { Protocol } from 'pmtiles'
 import type { FilterSpecification, Map as MlMap } from 'maplibre-gl'
 import { activeStreamSitesUrl, fetchDailyYear, fetchInstantaneousCfs, parseActiveStreamSites } from './usgs'
-import { eventTypeLabel, EVENT_TYPES, filterEvents, parseEventLog, protestDate, type ActivityEvent } from './events'
+import { parseEventLog, type ActivityEvent } from './events'
+import {
+  ACTIVITY_TYPES,
+  WATER_NOTICE_TYPES,
+  filterNotices,
+  mergeWaterNotices,
+  noticeLabel,
+  parseNoticeCatalog,
+  withFreshWater,
+  type AreaNotice,
+} from './activity'
 import { formatQuantity, parseQuantities, quantityFor, type RightQuantity } from './rightQuantities'
 import { fieldLabel, layerMatchesState, parseCatalog, stateById, type Catalog, type CatalogState } from './states'
 import { layerChecked } from './layerDefaults'
@@ -151,7 +161,7 @@ import {
   type WatchStore,
 } from './browserWatch'
 import { PIN_KEY, loadPin, savePin, type PinnedPlace } from './pinPlace'
-import { LINKED_EVENT_TYPES, boundsOf, diversionStatus, rightTokens } from './rightFocus'
+import { boundsOf, diversionStatus } from './rightFocus'
 import {
   TRANSFER_EMPTY,
   TRANSFER_UNAVAILABLE,
@@ -294,6 +304,7 @@ const MANAGER_LAYER_ID = 'blm-sma'
 /** An older share link turned the surface-management layer on over another style. */
 let managerOverlay = false
 let activityEvents: ActivityEvent[] = []
+let activityNotices: AreaNotice[] = []
 let selectedTransferId = ''
 let activityExample = false
 let activityType = ''
@@ -626,24 +637,11 @@ function renderShell(reg: Registry) {
           <div id="search-results" hidden></div>
           <div class="tool-row">
             <button type="button" id="pin-place" class="header-btn" aria-describedby="pin-help">Pin map center</button>
+            <button type="button" id="area-activity-btn" class="header-btn">Area activity</button>
+            <button type="button" id="area-watch-btn" class="header-btn" title="Area activity in a basin, a district, or a radius." aria-description="Area activity in a basin, a district, or a radius.">Watch an area</button>
           </div>
           <p id="pin-help" class="fine">Uses the center of the map. Device location stays off.</p>
           <p id="pin-note" class="fine" hidden></p>
-          <button type="button" id="area-watch-btn" class="header-btn" title="New filings in a basin, a district, or a radius." aria-description="New filings in a basin, a district, or a radius.">Watch an area</button>
-          <details id="activity-panel" hidden>
-            <summary>Recent filings</summary>
-            <p class="fine">New applications, permits, and other water-right notices for the area you picked.</p>
-            <p id="activity-example" class="fine" hidden>Sample notices. An agency did not issue them.</p>
-            <label for="activity-days">How far back</label>
-            <select id="activity-days">
-              <option value="30">30 days</option>
-              <option value="90" selected>90 days</option>
-              <option value="365">365 days</option>
-            </select>
-            <div id="activity-chips" role="group" aria-label="Notice type"></div>
-            <div id="activity-list"></div>
-            <p id="activity-none" class="fine" hidden>No notices in this period.</p>
-          </details>
           <h2 id="layers-heading">Layers</h2>
           <p id="state-empty" class="fine" hidden>Water rights for this state are not published here yet.</p>
           <div id="layer-toggles"></div>
@@ -703,7 +701,7 @@ function renderShell(reg: Registry) {
     </dialog>
     <dialog id="area-watch" aria-labelledby="area-watch-title">
       <h1 id="area-watch-title">Watch an area</h1>
-      <p class="fine">New filings in a basin, a district, or a radius. The subscription is a feed address.</p>
+      <p class="fine">Area activity in a basin, a district, or a radius. The subscription is a feed address.</p>
       <form>
         <fieldset>
           <legend>Area</legend>
@@ -748,9 +746,26 @@ function renderShell(reg: Registry) {
         <button type="button" id="area-watch-close" class="header-btn">Close</button>
       </form>
     </dialog>
+    <dialog id="activity-dialog" closedby="any" aria-labelledby="activity-title">
+      <div class="activity-head">
+        <h1 id="activity-title" tabindex="-1">Area activity</h1>
+        <form method="dialog"><button type="submit" class="header-btn">Close</button></form>
+      </div>
+      <p id="activity-example" class="fine" hidden>Sample notices. An agency did not issue them.</p>
+      <label for="activity-days">How far back</label>
+      <select id="activity-days">
+        <option value="30">30 days</option>
+        <option value="90" selected>90 days</option>
+        <option value="365">365 days</option>
+      </select>
+      <div id="activity-chips" role="group" aria-label="Notice type"></div>
+      <ul id="activity-list"></ul>
+      <p id="activity-none" class="fine" hidden>No dated activity for this area.</p>
+    </dialog>
   `
   lightDismiss($('about-dialog') as HTMLDialogElement)
   lightDismiss($('support-dialog') as HTMLDialogElement)
+  lightDismiss($('activity-dialog') as HTMLDialogElement)
   const areaDialog = $('area-watch') as HTMLDialogElement
   areaDialog.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return
@@ -2689,28 +2704,6 @@ function renderDiversionRows(
   draw()
 }
 
-function appendRightLinks(parent: HTMLElement, text: string) {
-  const tokens = rightTokens(text)
-  if (!tokens.length) {
-    parent.append(document.createTextNode(text))
-    return
-  }
-  let rest = text
-  for (const token of tokens) {
-    const at = rest.indexOf(token)
-    if (at < 0) continue
-    if (at > 0) parent.append(document.createTextNode(rest.slice(0, at)))
-    const button = document.createElement('button')
-    button.type = 'button'
-    button.className = 'text-link'
-    button.textContent = token
-    button.addEventListener('click', () => { void focusLinkedRight(token) })
-    parent.append(button)
-    rest = rest.slice(at + token.length)
-  }
-  if (rest) parent.append(document.createTextNode(rest))
-}
-
 const FIXTURE_HUC: HucRecord = {
   code: '170501140403',
   name: 'Crane Creek-Boise River',
@@ -2842,9 +2835,9 @@ async function openStage2() {
   const events = await fetch('/data/fixtures/stage2-events.jsonl')
   if (events.ok) {
     activityEvents = parseEventLog(await events.text())
+    activityNotices = mergeWaterNotices(activityEvents)
     activityExample = true
     $('activity-example').hidden = false
-    $('activity-panel').hidden = false
     renderActivity()
   }
   map.jumpTo({ center: [-116.202, 43.615], zoom: 13 })
@@ -3965,9 +3958,9 @@ function buildMap() {
     if (map.getLayer('events-points')) {
       const notices = map.queryRenderedFeatures(event.point, { layers: ['events-points'] })
       const noticeId = notices[0]?.properties?.id
-      const notice = noticeId ? activityEvents.find(item => item.id === String(noticeId)) : undefined
+      const notice = noticeId ? activityNotices.find(item => item.id === String(noticeId)) : undefined
       if (notice) {
-        openActivity(notice)
+        openNotice(notice)
         return
       }
     }
@@ -4743,26 +4736,39 @@ function appendStar(host: HTMLElement, item: WatchItem) {
   host.append(button)
 }
 
-function visibleActivity(type = activityType): ActivityEvent[] {
+function activityQuery(type = ''): Parameters<typeof filterNotices>[1] {
   const days = Number((document.getElementById('activity-days') as HTMLSelectElement | null)?.value) || 90
-  const basin = (document.getElementById('area') as HTMLSelectElement | null)?.value || ''
-  return filterEvents(activityEvents, {
+  const picked = selectedArea()
+  return {
+    state: activeState?.id || '',
+    area: picked && picked.kind !== 'division' ? picked.code : '',
+    division: picked?.kind === 'division' ? picked.n : null,
     days,
     type: type || undefined,
-    basin: basin || undefined,
     today: new Date().toISOString().slice(0, 10),
-  })
+  }
+}
+
+function visibleActivity(type = activityType): AreaNotice[] {
+  return filterNotices(activityNotices, activityQuery(type))
+}
+
+function noticePlace(notice: AreaNotice): string {
+  if (activeState?.id === notice.state && notice.area && notice.place.startsWith('Basin ')) {
+    const row = basinRows.find(item => (item.id || String(item.b ?? '')) === notice.area)
+    if (row) return areaOptionLabel(activeState.id, row)
+  }
+  return notice.place
 }
 
 function syncActivityLayer() {
   if (!map?.isStyleLoaded()) return
   const features = visibleActivity()
-    .filter(event => event.type !== 'transfer_application')
-    .filter(event => event.lat != null && event.lon != null)
-    .map(event => ({
+    .filter(notice => notice.lat != null && notice.lon != null)
+    .map(notice => ({
       type: 'Feature' as const,
-      geometry: { type: 'Point' as const, coordinates: [event.lon as number, event.lat as number] },
-      properties: { id: event.id },
+      geometry: { type: 'Point' as const, coordinates: [notice.lon as number, notice.lat as number] },
+      properties: { id: notice.id },
     }))
   const data = { type: 'FeatureCollection' as const, features }
   const source = map.getSource('events') as maplibregl.GeoJSONSource | undefined
@@ -4786,13 +4792,15 @@ function syncActivityLayer() {
 }
 
 function renderActivity() {
-  const panel = document.getElementById('activity-panel')
-  if (!panel || panel.hidden) return
+  const list = document.getElementById('activity-list')
+  if (!list) return
   const untyped = visibleActivity('')
+  if (activityType && !untyped.some(notice => notice.type === activityType)) activityType = ''
   const chips = $('activity-chips')
   chips.replaceChildren()
+  chips.hidden = untyped.length === 0
   const counts = new Map<string, number>()
-  for (const event of untyped) counts.set(event.type, (counts.get(event.type) || 0) + 1)
+  for (const notice of untyped) counts.set(notice.type, (counts.get(notice.type) || 0) + 1)
   const addChip = (type: string, label: string, count: number) => {
     const button = document.createElement('button')
     button.type = 'button'
@@ -4806,121 +4814,126 @@ function renderActivity() {
     chips.append(button)
   }
   addChip('', 'All', untyped.length)
-  for (const type of EVENT_TYPES) {
+  for (const type of ACTIVITY_TYPES) {
     const count = counts.get(type) || 0
-    if (count) addChip(type, eventTypeLabel(type), count)
+    if (count) addChip(type, noticeLabel(type), count)
   }
   const rows = visibleActivity()
-  const host = $('activity-list')
-  host.replaceChildren()
-  for (const event of rows) {
-    const row = document.createElement('div')
-    row.className = 'activity-row'
+  list.replaceChildren()
+  for (const notice of rows) {
+    const item = document.createElement('li')
     const button = document.createElement('button')
     button.type = 'button'
-    button.className = 'search-hit'
-    const deadline = protestDate(event)
-    button.textContent = deadline
-      ? `${event.filed} · protest ${deadline}`
-      : `${event.filed} · ${eventTypeLabel(event.type)}`
-    button.addEventListener('click', () => openActivity(event))
-    row.append(button)
-    if (LINKED_EVENT_TYPES.has(event.type)) {
-      const jump = document.createElement('button')
-      jump.type = 'button'
-      jump.className = 'text-link'
-      jump.textContent = event.record_id
-      jump.addEventListener('click', () => { void focusLinkedRight(event.record_id) })
-      row.append(jump)
-    } else {
-      button.textContent = `${button.textContent} · ${event.record_id}`
-    }
-    host.append(row)
+    button.className = 'search-hit activity-hit'
+    const meta = document.createElement('span')
+    meta.className = 'activity-meta'
+    meta.textContent = notice.protest
+      ? `${notice.date} · ${noticeLabel(notice.type)} · Protest ${notice.protest}`
+      : `${notice.date} · ${noticeLabel(notice.type)}`
+    const title = document.createElement('span')
+    title.className = 'activity-title'
+    title.textContent = notice.title
+    const place = document.createElement('span')
+    place.className = 'activity-place'
+    place.textContent = noticePlace(notice)
+    button.append(meta, title, place)
+    button.addEventListener('click', () => openNotice(notice))
+    item.append(button)
+    list.append(item)
   }
-  $('activity-none').hidden = rows.length > 0
+  const none = $('activity-none')
+  none.textContent = selectedArea() ? 'No dated activity for this area.' : 'No dated activity for this state.'
+  none.hidden = rows.length > 0
   syncActivityLayer()
 }
 
-function openActivity(event: ActivityEvent) {
+function showNotice(notice: AreaNotice) {
   if (selectedPou) setPouFlag(selectedPou, 'selected', false)
   selectedPou = null
   selection = null
   clearLinks()
-  $('details-heading').textContent = 'Recent activity'
+  $('details-heading').textContent = 'Area activity'
   const host = $('details-content')
   host.replaceChildren()
-  const deadline = protestDate(event)
   const fields: Array<[string, string]> = [
-    ['Type', eventTypeLabel(event.type)],
-    ['Record', event.record_id],
-    [activeState?.areaLabel || 'Area', event.basin],
-    [event.type === 'new_application' ? 'Application date' : 'Filed', event.filed],
+    ['Type', noticeLabel(notice.type)],
+    ['Date', notice.date],
+    ['Place', noticePlace(notice)],
+    ['Title', notice.title],
   ]
-  if (deadline) fields.push(['Protest deadline', deadline])
-  fields.push(['Status', event.status], ['Summary', event.summary])
+  if (notice.protest) fields.push(['Protest deadline', notice.protest])
+  if (notice.applicationDate) fields.push(['Application date', notice.applicationDate])
+  if (notice.summary) fields.push(['Summary', notice.summary])
+  if (notice.source) fields.push(['Source', notice.source])
   for (const [label, value] of fields) {
     const row = document.createElement('p')
     const strong = document.createElement('strong')
     strong.textContent = `${label}: `
-    row.append(strong)
-    if (LINKED_EVENT_TYPES.has(event.type) && (label === 'Record' || label === 'Summary')) appendRightLinks(row, value)
-    else row.append(document.createTextNode(value))
+    row.append(strong, document.createTextNode(value))
     host.append(row)
   }
-  if (event.example) {
+  if (notice.example) {
     const note = document.createElement('p')
     note.className = 'fine'
     note.textContent = 'Sample notice. An agency did not issue it.'
     host.append(note)
   }
   const source = document.createElement('a')
-  source.href = event.source_url
+  source.href = notice.url
   source.target = '_blank'
   source.rel = 'noopener noreferrer'
   source.textContent = 'Source notice'
   host.append(source)
-  if (event.record_kind === 'right') {
-    const pods = registry.layers.find(layer => layer.id === 'id-pods')
-    const href = pods ? officialRecordUrl(pods.officialRecord, { wr: event.record_id }) : null
-    if (href) {
-      const official = document.createElement('a')
-      official.href = href
-      official.target = '_blank'
-      official.rel = 'noopener noreferrer'
-      official.textContent = 'Official record'
-      host.append(official)
-    }
-  }
-  appendStar(host, {
-    kind: 'right',
-    id: event.record_id,
-    label: event.record_id,
-    added: new Date().toISOString().slice(0, 10),
-  })
   $('details').classList.add('open')
   writeHash()
-  if (event.lat != null && event.lon != null) {
-    map.flyTo({ center: [event.lon, event.lat], zoom: Math.max(map.getZoom(), 12) })
+}
+
+function openNotice(notice: AreaNotice) {
+  const dialog = document.getElementById('activity-dialog') as HTMLDialogElement | null
+  if (dialog?.open) dialog.close()
+  if (notice.recordId && WATER_NOTICE_TYPES.has(notice.type)) {
+    void focusLinkedRight(notice.recordId)
+    return
   }
+  if (notice.lat != null && notice.lon != null) {
+    map.flyTo({ center: [notice.lon, notice.lat], zoom: Math.max(map.getZoom(), 11) })
+  }
+  showNotice(notice)
+}
+
+function openActivityDialog() {
+  renderActivity()
+  const dialog = $('activity-dialog') as HTMLDialogElement
+  if (!dialog.open) dialog.showModal()
+  $('activity-title').focus()
 }
 
 async function loadActivity() {
   try {
-    const indexRes = await fetch('/data/events/index.json')
-    if (!indexRes.ok) return
-    const index = await indexRes.json() as { count?: number; example?: boolean; log?: string }
-    if (!index.count) return
-    const logRes = await fetch(index.log || '/data/events/all.jsonl')
-    if (!logRes.ok) return
-    activityEvents = parseEventLog(await logRes.text())
-    if (!activityEvents.length) return
-    activityExample = Boolean(index.example)
-    $('activity-example').hidden = !activityExample
-    $('activity-panel').hidden = false
-    renderActivity()
+    const res = await fetch('/data/activity/notices.json')
+    if (res.ok) activityNotices = parseNoticeCatalog(await res.json())
   } catch {
-    /* no catalog means the section stays hidden */
+    activityNotices = []
   }
+  try {
+    const indexRes = await fetch('/data/events/index.json')
+    if (indexRes.ok) {
+      const index = await indexRes.json() as { count?: number; example?: boolean; log?: string }
+      if (index.count) {
+        const logRes = await fetch(index.log || '/data/events/all.jsonl')
+        if (logRes.ok) {
+          activityEvents = parseEventLog(await logRes.text())
+          activityExample = Boolean(index.example)
+          activityNotices = withFreshWater(activityNotices, mergeWaterNotices(activityEvents))
+        }
+      }
+    }
+  } catch {
+    /* the snapshot stays in place when the nightly log is absent */
+  }
+  const example = document.getElementById('activity-example')
+  if (example) example.hidden = !activityExample
+  renderActivity()
 }
 
 function wire() {
@@ -4939,6 +4952,7 @@ function wire() {
     void loadSupport()
   })
   $('watchlist-btn').addEventListener('click', () => openStarred())
+  $('area-activity-btn').addEventListener('click', () => openActivityDialog())
   $('area-watch-btn').addEventListener('click', () => openAreaWatch())
   $('area-watch-close').addEventListener('click', () => ($('area-watch') as HTMLDialogElement).close())
   $('copy-feed').addEventListener('click', () => {
