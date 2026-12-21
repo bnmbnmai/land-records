@@ -8,7 +8,7 @@ import type { LayerQueryResult, MatchedFeature } from './pmtiles'
 
 const PII_KEY = /(mail|phone|email|owner_?add|ownadd|mailaddres|mailcity|mailstate|mailzip|owner_city|owner_address|pstladress|own_add|situs|address)/i
 
-const LIVE_DATASETS = new Set(['parcels', 'wells', 'pods'])
+const LIVE_DATASETS = new Set(['parcels', 'wells', 'pods', 'oilgas'])
 
 export function isLiveQueryable(layer: RegistryLayer): boolean {
   if (layer.kind !== 'service' || !layer.sourceUrl) return false
@@ -121,6 +121,45 @@ export function normalizeLiveProperties(layerId: string, raw: Record<string, unk
     props.ac = text(attrs.acres)
     props.cty = text(attrs.county)
     const href = text(attrs.link)
+    if (href.startsWith('https://')) props.doc = href
+  } else if (layerId === 'tx-oilgas') {
+    props.api = text(attrs.API) || text(attrs.GIS_API5) || text(attrs.UNIQID)
+    props.name = text(attrs.GIS_WELL_NUMBER)
+    props.use = text(attrs.GIS_SYMBOL_DESCRIPTION)
+  } else if (layerId === 'ok-oilgas') {
+    props.api = text(attrs.api)
+    props.name = text(attrs.well_name)
+    props.op = text(attrs.operator)
+    props.st = text(attrs.wellstatus)
+    props.use = text(attrs.welltype)
+    props.cty = text(attrs.county)
+    const href = text(attrs.well_records_docs)
+    if (href.startsWith('https://')) props.doc = href
+  } else if (layerId === 'ks-oilgas') {
+    props.api = text(attrs.API_NUMBER) || text(attrs.API_NUM_NODASH)
+    props.name = text(attrs.WELL_NAME)
+    props.lease = text(attrs.LEASE_NAME)
+    props.op = text(attrs.CURR_OPERATOR) || text(attrs.OPERATOR_NAME)
+    props.st = text(attrs.STATUS2) || text(attrs.STATUS) || text(attrs.WELL_CLASS)
+    props.cty = text(attrs.COUNTY)
+    props.dep = text(attrs.ROTARY_TOTAL_DEPTH)
+  } else if (layerId === 'nd-oilgas') {
+    props.api = text(attrs.api_no) || text(attrs.api)
+    props.name = text(attrs.well_name)
+    props.op = text(attrs.operator)
+    props.st = text(attrs.status)
+    props.use = text(attrs.well_type)
+    props.cty = text(attrs.County)
+    props.dep = text(attrs.td)
+    props.src = text(attrs.field_name)
+  } else if (layerId === 'sd-oilgas') {
+    props.api = text(attrs.API_Number) || text(attrs.Permit)
+    props.name = text(attrs.Well_Name)
+    props.op = text(attrs.Operator)
+    props.st = text(attrs.Well_AdminStatus)
+    props.use = text(attrs.Well_Type_Current)
+    props.cty = text(attrs.County)
+    const href = text(attrs.Scanned_Well_File_URL)
     if (href.startsWith('https://')) props.doc = href
   } else {
     Object.assign(props, attrs)

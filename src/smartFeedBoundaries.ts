@@ -39,6 +39,9 @@ export const BOUNDARY_SOURCES: readonly BoundarySource[] = [
   { state: 'OK', unit: 'basin', label: 'Basin', path: '/data/ok-basins.geojson' },
   { state: 'KS', unit: 'district', label: 'District', path: '/data/ks-districts.geojson' },
   { state: 'NE', unit: 'district', label: 'District', path: '/data/ne-districts.geojson' },
+  { state: 'TX', unit: 'area', label: 'Area', path: '/data/tx-edwards.geojson' },
+  { state: 'ND', unit: 'area', label: 'Area', path: '/data/nd-aquifers.geojson' },
+  { state: 'NE', unit: 'area', label: 'Area', path: '/data/ne-ogallala.geojson' },
 ]
 
 export function boundarySourcesForStates(states: readonly string[]): BoundarySource[] {

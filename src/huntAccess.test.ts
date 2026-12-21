@@ -65,6 +65,22 @@ describe('hunting units and public access', () => {
     expect(access.searchParams.get('outFields')).not.toContain('ContactName')
     const trust = new URL(pointQueryUrl('co-trust', -106, 39.5) || 'https://example.invalid/')
     expect(trust.searchParams.get('where')).toBe("PropType='STL'")
+    const wiha = new URL(pointQueryUrl('ks-wiha', -99.3, 38.5) || 'https://example.invalid/')
+    expect(wiha.searchParams.get('outFields')).not.toContain('POINTOFCONTACT')
+    expect(wiha.searchParams.get('outFields')).not.toContain('BIOLOGIST')
+    expect(wiha.searchParams.get('where')).toContain('YEARCONTRACTENDS')
+    expect(recordFromPayload('ks-wiha', {
+      features: [{ attributes: { AREAID: 34202, ACRES: 160, SPECIES1: 'Deer', COUNTY: 'Ottawa', CONTRACTTYPE: 'Sept. 1 - Jan. 31' } }],
+    })).toMatchObject({ unit: '34202', acres: '160', agency: 'Kansas Department of Wildlife and Parks' })
+    expect(recordFromPayload('ok-wma', {
+      features: [{ attributes: { WMANAME: 'Altus Lugert Wildlife Management Area', SHORTNAME: 'Altus - Lugert', ACRES: 3681, REGION: 'Southwest' } }],
+    })).toMatchObject({ name: 'Altus Lugert Wildlife Management Area', label: 'Altus - Lugert' })
+    expect(recordFromPayload('ne-belf', {
+      features: [{ attributes: { STR: '16-05-09W', Plat_ID: 'Adams 1', FieldRep: 'Johnson' } }],
+    })).toMatchObject({ name: 'Adams 1', unit: '16-05-09W' })
+    expect(JSON.stringify(recordFromPayload('ne-belf', {
+      features: [{ attributes: { STR: '16-05-09W', Plat_ID: 'Adams 1', FieldRep: 'Johnson' } }],
+    }))).not.toContain('Johnson')
     expect(viewQueryUrl('blm-sma', -114, 43, -113, 44, 0.01)).toBeNull()
   })
 
@@ -380,6 +396,7 @@ describe('hunting units and public access', () => {
       'or-wildlife', 'nv-wma', 'co-walkin', 'wy-paa', 'wy-wif', 'mt-fas', 'id-fish', 'ut-wma', 'blm-access',
       'az-wma', 'az-trust', 'wa-access', 'wa-wla', 'wa-dnr', 'nm-trust', 'nm-access', 'ca-wildlife',
       'ca-reserve', 'ca-access',
+      'ks-wiha', 'nd-plots', 'nd-wma', 'sd-gpa', 'ne-ofw', 'tx-hunt', 'ok-wma', 'tx-psf', 'nd-trust', 'sd-spl', 'ne-belf',
     ]
     for (const id of ids) {
       const layer = registry.layers.find(item => item.id === id)
@@ -404,7 +421,8 @@ describe('hunting units and public access', () => {
       'nwi-wetlands', 'or-access', 'or-wildlife', 'or-wmu', 'usfs-mvum', 'usfws-critical-habitat', 'ut-gmu', 'ut-sage-grouse', 'ut-winter-elk', 'ut-winter-moose',
       'ut-winter-mule-deer', 'ut-winter-pronghorn', 'ut-wma', 'wa-access', 'wa-dnr', 'wa-gmu', 'wa-wla',
       'wy-elk', 'wy-hma', 'wy-migration', 'wy-paa', 'wy-walkin', 'wy-wif',
-    ])
+      'ks-wiha', 'nd-plots', 'nd-wma', 'sd-gpa', 'ne-ofw', 'tx-hunt', 'ok-wma', 'tx-psf', 'nd-trust', 'sd-spl', 'ne-belf',
+    ].sort())
     const share = parseShare('')
     expect(share.layers).toBeUndefined()
     expect(parseShare('#').layers).toBeUndefined()

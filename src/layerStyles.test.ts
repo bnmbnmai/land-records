@@ -64,7 +64,7 @@ describe('shared kind paint', () => {
       'in-parcels', 'ks-districts', 'ks-pods', 'ks-wells',
       'mn-parcels',
       'mt-basins', 'mt-easements', 'mt-grazing', 'mt-parcels', 'mt-pods', 'mt-pou', 'mt-public-land', 'mt-wells',
-      'nc-parcels', 'nd-parcels', 'ne-districts', 'ne-parcels', 'ne-pods', 'ne-wells',
+      'nc-parcels', 'nd-aquifers', 'nd-parcels', 'ne-districts', 'ne-parcels', 'ne-pods', 'ne-wells',
       'nfhl-flood', 'nhd-canals', 'nhd-streams', 'nhd-waterbodies',
       'nm-basins', 'nm-easements', 'nm-grazing', 'nm-pods', 'nm-public-land', 'nm-wells',
       'nv-basins', 'nv-easements', 'nv-grazing', 'nv-parcels', 'nv-pods', 'nv-pou', 'nv-public-land', 'nv-wells',

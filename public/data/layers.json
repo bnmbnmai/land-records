@@ -23754,6 +23754,1810 @@
         }
       ],
       "ready": true
+    },
+    {
+      "id": "tx-oilgas",
+      "title": "Oil and gas wells",
+      "state": "TX",
+      "kind": "service",
+      "group": "ownership",
+      "sourceUrl": "https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1",
+      "officialRecord": "https://www.rrc.texas.gov/resource-center/research/gis-viewer/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Railroad Commission of Texas",
+      "disclaimer": "Texas Railroad Commission oil and gas well locations. The inspect panel shows the API number, well number, and symbol description.",
+      "names": "show",
+      "namesNote": "Operator is the published operator field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#9a3412",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#9a3412",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "ok-oilgas",
+      "title": "Oil and gas wells",
+      "state": "OK",
+      "kind": "service",
+      "group": "ownership",
+      "sourceUrl": "https://gis.occ.ok.gov/server/rest/services/Hosted/RBDMS_WELLS/FeatureServer/2",
+      "officialRecord": "https://oklahoma.gov/occ/divisions/oil-gas.html",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Oklahoma Corporation Commission",
+      "disclaimer": "Oklahoma Corporation Commission oil and gas wells. Operator, status, well type, and county appear where published.",
+      "names": "show",
+      "namesNote": "Operator is the published operator field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#9a3412",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#9a3412",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "ks-oilgas",
+      "title": "Oil and gas wells",
+      "state": "KS",
+      "kind": "service",
+      "group": "ownership",
+      "sourceUrl": "https://services.kansasgis.org/arcgis8/rest/services/oilgas/oilgas_wells/MapServer/0",
+      "officialRecord": "https://www.kgs.ku.edu/PRS/petroDB.html",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Kansas Geological Survey",
+      "disclaimer": "Kansas Geological Survey oil and gas wells. API number, operator, lease, status, and county appear where published.",
+      "names": "show",
+      "namesNote": "Operator is the published operator field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#9a3412",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#9a3412",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "nd-oilgas",
+      "title": "Oil and gas wells",
+      "state": "ND",
+      "kind": "service",
+      "group": "ownership",
+      "sourceUrl": "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/Wells/FeatureServer/0",
+      "officialRecord": "https://www.dmr.nd.gov/oilgas/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "North Dakota Department of Mineral Resources",
+      "disclaimer": "North Dakota oil and gas wells from the Department of Mineral Resources. API number, operator, status, and county appear where published.",
+      "names": "show",
+      "namesNote": "Operator is the published operator field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#9a3412",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#9a3412",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "sd-oilgas",
+      "title": "Oil and gas wells",
+      "state": "SD",
+      "kind": "service",
+      "group": "ownership",
+      "sourceUrl": "https://gis.usd.edu/arcgis/rest/services/SDGS_Interactive_Data_Map/MapServer/9",
+      "officialRecord": "https://www.sdgs.usd.edu/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "South Dakota Geological Survey",
+      "disclaimer": "South Dakota oil and gas wells from the Geological Survey. API number, operator, status, and county appear where published.",
+      "names": "show",
+      "namesNote": "Operator is the published operator field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#9a3412",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#9a3412",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "ks-wiha",
+      "title": "Walk-in hunting",
+      "state": "KS",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services.kansasgis.org/arcgis15/rest/services/KDWP/WIHAAREAS_DASC_STAFF/MapServer/0",
+      "officialRecord": "https://ksoutdoors.com/Hunting/Where-to-Hunt/Walk-In-Hunting-Access-WIHA",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Kansas Department of Wildlife and Parks",
+      "disclaimer": "Kansas Walk-In Hunting Access areas with a contract ending in the current year or later. Enrollment changes. Contact names are not copied. A polygon is not permission to enter outside the published season.",
+      "names": "hide",
+      "namesNote": "The label is the published area id and county. Contact and biologist names are not copied.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Walk-in hunting",
+          "color": "#b45309",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#b45309",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#b45309",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "nd-plots",
+      "title": "PLOTS access",
+      "state": "ND",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_PLOTS_Lands/FeatureServer/0",
+      "officialRecord": "https://gf.nd.gov/plots",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "North Dakota Game and Fish Department",
+      "disclaimer": "North Dakota PLOTS private-land access tracts marked Active. Enrollment changes. A polygon is not permission to enter outside the published dates.",
+      "names": "hide",
+      "namesNote": "The label is the published unit name and county. There is no owner-name field on this public layer.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "PLOTS access",
+          "color": "#ca8a04",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#ca8a04",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#ca8a04",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "nd-wma",
+      "title": "Wildlife management areas",
+      "state": "ND",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://ndgishub.nd.gov/arcgis/rest/services/Applications/GNF_PLOTSGuide/MapServer/19",
+      "officialRecord": "https://gf.nd.gov/wildlife-management-areas",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "North Dakota Game and Fish Department",
+      "disclaimer": "North Dakota wildlife management areas requested for the current view. A polygon is not a substitute for the current proclamation.",
+      "names": "hide",
+      "namesNote": "The label is the published unit name. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Wildlife management areas",
+          "color": "#0f766e",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#0f766e",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#0f766e",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "sd-gpa",
+      "title": "Game production areas",
+      "state": "SD",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://utility.arcgis.com/usrsvcs/servers/0a01764b6c3b4d13b9af23df1610214b/rest/services/OpenData/SouthDakota_GFPManagedLands/FeatureServer/0",
+      "officialRecord": "https://gfp.sd.gov/maps/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "South Dakota Game, Fish and Parks",
+      "disclaimer": "South Dakota Game, Fish and Parks wildlife lands with classification G, requested for the current view. A polygon is not permission to enter closed areas.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Game production areas",
+          "color": "#0369a1",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#0369a1",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#0369a1",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "ne-ofw",
+      "title": "Open Fields and Waters",
+      "state": "NE",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services5.arcgis.com/IOshH1zLrIieqrNk/arcgis/rest/services/OFW_2026_2027_QA_Web_Map_View/FeatureServer/0",
+      "officialRecord": "https://outdoornebraska.gov/guides-maps/openfieldsandwaters/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Nebraska Game and Parks Commission",
+      "disclaimer": "Nebraska Open Fields and Waters contracts for the 2026-2027 season, requested for the current view. Enrollment changes. A polygon is not permission to enter outside the published dates.",
+      "names": "hide",
+      "namesNote": "The label is the published contract number and county. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Open Fields and Waters",
+          "color": "#4d7c0f",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#4d7c0f",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#4d7c0f",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "tx-hunt",
+      "title": "Public hunting lands",
+      "state": "TX",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://tpwd.texas.gov/server/rest/services/Wildlife/TPWD_PublicHuntLocatorMap/MapServer/9",
+      "officialRecord": "https://tpwd.texas.gov/huntwild/hunt/public/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Texas Parks and Wildlife Department",
+      "disclaimer": "Texas Parks and Wildlife public hunting land property boundaries. Annual public hunting lands require the published permit. A polygon is not permission to enter.",
+      "names": "hide",
+      "namesNote": "The label is the published location name. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Public hunting lands",
+          "color": "#be123c",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#be123c",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#be123c",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "ok-wma",
+      "title": "Wildlife management areas",
+      "state": "OK",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services1.arcgis.com/jRf8jjFwxedITdFe/arcgis/rest/services/Public_WMA_Boundaries/FeatureServer/1",
+      "officialRecord": "https://www.wildlifedepartment.com/hunting/wma",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Oklahoma Department of Wildlife Conservation",
+      "disclaimer": "Oklahoma Department of Wildlife Conservation public wildlife management area boundaries dated 2026-12-16. A polygon is not a substitute for the current hunting regulations.",
+      "names": "hide",
+      "namesNote": "The label is the published wildlife management area name. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Wildlife management areas",
+          "color": "#7e22ce",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#7e22ce",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#7e22ce",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "tx-psf",
+      "title": "Permanent School Fund lands",
+      "state": "TX",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services1.arcgis.com/YWG34dhJxrbxQWdF/arcgis/rest/services/Permanent_School_Fund_Lands/FeatureServer/0",
+      "officialRecord": "https://www.glo.texas.gov/land/land-management/index.html",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Texas General Land Office",
+      "disclaimer": "Texas General Land Office Permanent School Fund lands requested for the current view. A polygon is not permission to enter. Surface use follows the published lease or permit.",
+      "names": "hide",
+      "namesNote": "The label is the published control number. Grantee names are not copied.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Permanent School Fund lands",
+          "color": "#7c3aed",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#7c3aed",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#7c3aed",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "nd-trust",
+      "title": "State trust lands",
+      "state": "ND",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://gis.dmr.nd.gov/dmrpublicservices/rest/services/State_Trust/FeatureServer/0",
+      "officialRecord": "https://www.land.nd.gov/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "North Dakota Department of Trust Lands",
+      "disclaimer": "North Dakota surface trust lands requested for the current view. A polygon is not permission to enter. Lessee names, phones, and emails are not copied.",
+      "names": "hide",
+      "namesNote": "The label is the published tract id. Lessee names are not copied.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "State trust lands",
+          "color": "#6d28d9",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#6d28d9",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#6d28d9",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "sd-spl",
+      "title": "School and public lands",
+      "state": "SD",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://utility.arcgis.com/usrsvcs/servers/56823372753a4c678ae006b7b19c5a6e/rest/services/OpenData/SouthDakota_SchoolAndPublicLands/FeatureServer/0",
+      "officialRecord": "https://sdlegislature.gov/Session/Land",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "South Dakota Office of School and Public Lands",
+      "disclaimer": "South Dakota school and public lands requested for the current view. A polygon is not permission to enter. Surface use follows the published lease.",
+      "names": "hide",
+      "namesNote": "The label is the published parcel id. There is no owner-name field.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "School and public lands",
+          "color": "#5b21b6",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#5b21b6",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#5b21b6",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "ne-belf",
+      "title": "Educational trust lands",
+      "state": "NE",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://gis.ne.gov/Enterprise/rest/services/Board_of_Educational_Lands_and_Funds/FeatureServer/0",
+      "officialRecord": "https://belf.nebraska.gov/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Nebraska Board of Educational Lands and Funds",
+      "disclaimer": "Nebraska Board of Educational Lands and Funds trust parcels requested for the current view. A polygon is not permission to enter. Field representative names are not copied.",
+      "names": "hide",
+      "namesNote": "The label is the published plat id. Field representative names are not copied.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Educational trust lands",
+          "color": "#4c1d95",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#4c1d95",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#4c1d95",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "tx-edwards",
+      "title": "Edwards Aquifer zones",
+      "state": "TX",
+      "kind": "geojson",
+      "group": "water",
+      "sourceUrl": "https://services2.arcgis.com/p0kPTvyvhLmiT5Ha/ArcGIS/rest/services/Aquifer_Zones/FeatureServer/1",
+      "officialRecord": "https://services2.arcgis.com/p0kPTvyvhLmiT5Ha/ArcGIS/rest/services/Aquifer_Zones/FeatureServer/1",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "San Antonio River Authority",
+      "disclaimer": "Edwards Aquifer recharge, contributing, transition, and artesian zones from the San Antonio River Authority aquifer-zone extract.",
+      "names": "show",
+      "namesNote": "Boundary names are the published agency names. There is no owner field.",
+      "fetched": "2026-12-21",
+      "tilePath": null,
+      "dataPath": "/data/tx-edwards.geojson",
+      "sourceLayer": null,
+      "count": 12,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Edwards Aquifer zone",
+          "color": "#64748b",
+          "shape": "outline"
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "paint": {
+            "fill-color": "#64748b",
+            "fill-opacity": 0
+          }
+        },
+        {
+          "type": "line",
+          "paint": {
+            "line-color": "#64748b",
+            "line-width": 1.25
+          }
+        }
+      ],
+      "ready": true
+    },
+    {
+      "id": "nd-aquifers",
+      "title": "Surficial aquifers",
+      "state": "ND",
+      "kind": "geojson",
+      "group": "water",
+      "sourceUrl": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_Surficial_Aquifers/FeatureServer/0",
+      "officialRecord": "https://services1.arcgis.com/GOcSXpzwBHyk2nog/arcgis/rest/services/NDGISHUB_Surficial_Aquifers/FeatureServer/0",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "North Dakota State Water Commission",
+      "disclaimer": "North Dakota surficial aquifers from the GIS Hub.",
+      "names": "show",
+      "namesNote": "Boundary names are the published agency names. There is no owner field.",
+      "fetched": "2026-12-21",
+      "tilePath": null,
+      "dataPath": "/data/nd-aquifers.geojson",
+      "sourceLayer": null,
+      "count": 280,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Surficial aquifer",
+          "color": "#64748b",
+          "shape": "outline"
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "paint": {
+            "fill-color": "#64748b",
+            "fill-opacity": 0
+          }
+        },
+        {
+          "type": "line",
+          "paint": {
+            "line-color": "#64748b",
+            "line-width": 1.25
+          }
+        }
+      ],
+      "ready": true
+    },
+    {
+      "id": "ne-ogallala",
+      "title": "Ogallala Group",
+      "state": "NE",
+      "kind": "geojson",
+      "group": "water",
+      "sourceUrl": "https://gis.ne.gov/Enterprise/rest/services/Ogallala_Group_CSD/FeatureServer/0",
+      "officialRecord": "https://gis.ne.gov/Enterprise/rest/services/Ogallala_Group_CSD/FeatureServer/0",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Nebraska Department of Natural Resources",
+      "disclaimer": "Nebraska Ogallala Group conservation and survey districts from the Department of Natural Resources.",
+      "names": "show",
+      "namesNote": "Boundary names are the published agency names. There is no owner field.",
+      "fetched": "2026-12-21",
+      "tilePath": null,
+      "dataPath": "/data/ne-ogallala.geojson",
+      "sourceLayer": null,
+      "count": 87,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Ogallala Group",
+          "color": "#64748b",
+          "shape": "outline"
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "paint": {
+            "fill-color": "#64748b",
+            "fill-opacity": 0
+          }
+        },
+        {
+          "type": "line",
+          "paint": {
+            "line-color": "#64748b",
+            "line-width": 1.25
+          }
+        }
+      ],
+      "ready": true
     }
   ],
   "groups": [

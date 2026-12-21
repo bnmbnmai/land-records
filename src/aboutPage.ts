@@ -527,7 +527,7 @@ export function aboutDocument(input: AboutLayerRef[] | AboutInput): AboutDocumen
       'Idaho and Montana use basins. Colorado uses water districts. Utah uses water-right areas. Oregon uses administrative basins. Nevada uses hydrographic basins. New Mexico uses declared underground water basins. California uses Department of Water Resources hydrologic regions. Wyoming has no official water-division polygon on this map.',
       'Arizona uses groundwater basins in the area menu. Active Management Areas and Irrigation Non-Expansion Areas are a separate outline layer.',
       'Washington uses Water Resource Inventory Areas.',
-      'Texas uses river basins and groundwater conservation districts. Oklahoma uses Comprehensive Water Plan planning basins. Kansas uses groundwater management districts. Nebraska uses Natural Resources Districts. Oklahoma aquifers are the Water Resources Board aquifer outlines.',
+      'Texas uses river basins and groundwater conservation districts. Oklahoma uses Comprehensive Water Plan planning basins. Kansas uses groundwater management districts. Nebraska uses Natural Resources Districts. Oklahoma aquifers are the Water Resources Board aquifer outlines. Texas Edwards Aquifer zones, North Dakota surficial aquifers, and the Nebraska Ogallala Group are separate outlines.',
     ]),
     section('Disputes', [
       disputeStates
@@ -626,6 +626,7 @@ export function aboutDocument(input: AboutLayerRef[] | AboutInput): AboutDocumen
       'Washington private-lands hunting access includes Feel Free to Hunt, Register to Hunt, Hunt by Reservation, and Hunt by Written Permission. WDFW managed lands and DNR managed lands are separate layers.',
       'New Mexico state trust land polygons and hunting access points come from the State Land Office. Open access points only.',
       'California wildlife areas, ecological reserves, and public access lands come from the Department of Fish and Wildlife public access lands service.',
+      'Kansas Walk-In Hunting Access, North Dakota PLOTS and wildlife management areas, South Dakota game production areas, Nebraska Open Fields and Waters, Texas Parks and Wildlife public hunting lands, and Oklahoma wildlife management areas come from the published agency services. Texas Permanent School Fund lands, North Dakota state trust lands, South Dakota school and public lands, and Nebraska educational trust lands are separate layers. Contact names stay off the inspect panel.',
       'Public access easements are Bureau of Land Management MAPLand lines whose interest is a public access easement. The lines cover Idaho, Colorado, Utah, Montana, Wyoming, Oregon, Nevada, Arizona, Washington, New Mexico, and California.',
       'Enrollment changes. The area links to the agency rules for entry.',
     ]),

@@ -214,12 +214,19 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
   }
   if (group === 'infra') return infraSpotLabel(layerId, props, title)
   if (group === 'zoning') return zoningSpotLabel(props)
-  if (/-(basins|districts|aquifers|areas)$/.test(layerId)) {
+  if (/-(basins|districts|aquifers|areas)$/.test(layerId) || layerId === 'tx-edwards' || layerId === 'ne-ogallala') {
     const name = text(props.name)
     const code = text(props.b)
     return {
       label: name || title,
       detail: code ? `Area ${code}` : '',
+    }
+  }
+  if (layerId.endsWith('-oilgas')) {
+    const api = text(props.api)
+    return {
+      label: api ? `API ${api}` : title,
+      detail: [text(props.name), text(props.op), text(props.st), text(props.use), text(props.cty)].filter(Boolean).join(' · '),
     }
   }
   const right = text(props.wr || props.wrs || props.sid || props.id)

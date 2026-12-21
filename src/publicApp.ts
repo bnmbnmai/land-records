@@ -727,7 +727,7 @@ function isPouLayer(id: string | undefined): boolean {
 }
 
 function isOutlineLayer(id: string | undefined): boolean {
-  return !!id && (id.endsWith('-basins') || id.endsWith('-districts') || id.endsWith('-aquifers'))
+  return !!id && (id.endsWith('-basins') || id.endsWith('-districts') || id.endsWith('-aquifers') || id === 'tx-edwards' || id === 'ne-ogallala')
 }
 
 function placeLinkMode(layer: RegistryLayer): 'right' | 'wdid' | 'none' {
@@ -4702,6 +4702,9 @@ function screenOf(feature: maplibregl.MapGeoJSONFeature): { x: number; y: number
 
 function activePointLayerIds(): string[] {
   const ids = [waterLayer('pods')?.id, waterLayer('wells')?.id, GAUGE_LAYER_ID, SNOTEL_LAYER_ID, FIRE_LAYER_ID]
+  for (const layer of registry.layers) {
+    if (layer.sourceLayer === 'oilgas' && layerInViewport(layer.state) && layerPublished(layer)) ids.push(layer.id)
+  }
   const disputes = registry.layers.find(layer => layer.id === DISPUTE_LAYER_ID)
   if (disputes && layerInViewport(disputes.state)) ids.push(disputes.id)
   const curtailment = registry.layers.find(layer => layer.id === CURTAILMENT_LAYER_ID)
@@ -5912,7 +5915,7 @@ function openDetails(
   if (lidarAnchor && (layer.sourceLayer === 'parcels' || isLandSource(layer.sourceLayer))) {
     appendLidarLookup(host, lidarAnchor.lat, lidarAnchor.lon)
   }
-  const order = ['wr', 'n', 'wrs', 'id', 'o', 'pd', 'y', 'st', 'src', 'cfs', 'af', 'dv', 'u', 'use', 'ac', 'dep', 'swl', 'gpm', 'cty', 'd', 'b', 'div', 'name']
+  const order = ['wr', 'n', 'wrs', 'id', 'api', 'o', 'op', 'lease', 'pd', 'y', 'st', 'src', 'cfs', 'af', 'dv', 'u', 'use', 'ac', 'dep', 'swl', 'gpm', 'cty', 'd', 'b', 'div', 'name']
   const shown = new Set<string>()
   const addField = (key: string, value: unknown) => {
     if (layer.id === GAUGE_LAYER_ID || isLandSource(layer.sourceLayer) || isAccessSource(layer.sourceLayer) || isWildlifeAccessSource(layer.sourceLayer) || shown.has(key)) return

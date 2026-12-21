@@ -12,7 +12,7 @@ export const STATE_FEED_COMING_SOON = 'Federal layers active; state parcel/water
 /** Tile archives already cover these states. Live PAD-US fills the rest. */
 export const PADUS_TILE_STATES = ['ID', 'CO', 'UT', 'MT', 'WY', 'OR', 'NV'] as const
 
-export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus'
+export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus' | 'oilgas'
 
 export interface LiveSource {
   id: string
@@ -227,6 +227,51 @@ export const LIVE_SOURCES: LiveSource[] = [
     outFields: 'permit,name,status,use_,priority,source,cfs,acres,county,link',
     attribution: 'South Dakota Department of Agriculture and Natural Resources',
     note: 'South Dakota water-right points publish the permit number, holder, status, use, priority date, source, and diversion rate.',
+  },
+  {
+    id: 'tx-oilgas',
+    state: 'TX',
+    kind: 'oilgas',
+    queryUrl: 'https://gis.rrc.texas.gov/server/rest/services/rrc_public/RRC_Public_Viewer_Srvs/MapServer/1',
+    outFields: 'UNIQID,API,GIS_API5,GIS_WELL_NUMBER,GIS_SYMBOL_DESCRIPTION',
+    attribution: 'Railroad Commission of Texas',
+    note: 'Texas Railroad Commission oil and gas well locations.',
+  },
+  {
+    id: 'ok-oilgas',
+    state: 'OK',
+    kind: 'oilgas',
+    queryUrl: 'https://gis.occ.ok.gov/server/rest/services/Hosted/RBDMS_WELLS/FeatureServer/2',
+    outFields: 'api,well_name,operator,wellstatus,welltype,county,well_records_docs',
+    attribution: 'Oklahoma Corporation Commission',
+    note: 'Oklahoma Corporation Commission oil and gas wells.',
+  },
+  {
+    id: 'ks-oilgas',
+    state: 'KS',
+    kind: 'oilgas',
+    queryUrl: 'https://services.kansasgis.org/arcgis8/rest/services/oilgas/oilgas_wells/MapServer/0',
+    outFields: 'API_NUMBER,API_NUM_NODASH,WELL_NAME,LEASE_NAME,OPERATOR_NAME,CURR_OPERATOR,STATUS,STATUS2,WELL_CLASS,COUNTY,ROTARY_TOTAL_DEPTH',
+    attribution: 'Kansas Geological Survey',
+    note: 'Kansas Geological Survey oil and gas wells.',
+  },
+  {
+    id: 'nd-oilgas',
+    state: 'ND',
+    kind: 'oilgas',
+    queryUrl: 'https://gis.dmr.nd.gov/dmrpublicservices/rest/services/Wells/FeatureServer/0',
+    outFields: 'api_no,api,operator,well_name,td,field_name,well_type,status,County',
+    attribution: 'North Dakota Department of Mineral Resources',
+    note: 'North Dakota Department of Mineral Resources oil and gas wells.',
+  },
+  {
+    id: 'sd-oilgas',
+    state: 'SD',
+    kind: 'oilgas',
+    queryUrl: 'https://gis.usd.edu/arcgis/rest/services/SDGS_Interactive_Data_Map/MapServer/9',
+    outFields: 'API_Number,Permit,Operator,Well_Name,County,Well_Type_Current,Well_AdminStatus,Scanned_Well_File_URL',
+    attribution: 'South Dakota Geological Survey',
+    note: 'South Dakota Geological Survey oil and gas wells.',
   },
 ]
 
@@ -572,7 +617,48 @@ export function livePointsToGeoJSON(source: LiveSource, payload: unknown): { typ
     if (!Number.isFinite(x) || !Number.isFinite(y)) continue
     const attrs = dropPii(feature.attributes || {})
     const props: Record<string, unknown> = {}
-    if (source.state === 'NE' && source.kind === 'wells') {
+    if (source.kind === 'oilgas') {
+      if (source.id === 'tx-oilgas') {
+        props.api = text(attrs.API) || text(attrs.GIS_API5) || text(attrs.UNIQID)
+        props.name = text(attrs.GIS_WELL_NUMBER)
+        props.use = text(attrs.GIS_SYMBOL_DESCRIPTION)
+      } else if (source.id === 'ok-oilgas') {
+        props.api = text(attrs.api)
+        props.name = text(attrs.well_name)
+        props.op = text(attrs.operator)
+        props.st = text(attrs.wellstatus)
+        props.use = text(attrs.welltype)
+        props.cty = text(attrs.county)
+        const href = text(attrs.well_records_docs)
+        if (href.startsWith('https://')) props.doc = href
+      } else if (source.id === 'ks-oilgas') {
+        props.api = text(attrs.API_NUMBER) || text(attrs.API_NUM_NODASH)
+        props.name = text(attrs.WELL_NAME)
+        props.lease = text(attrs.LEASE_NAME)
+        props.op = text(attrs.CURR_OPERATOR) || text(attrs.OPERATOR_NAME)
+        props.st = text(attrs.STATUS2) || text(attrs.STATUS) || text(attrs.WELL_CLASS)
+        props.cty = text(attrs.COUNTY)
+        props.dep = text(attrs.ROTARY_TOTAL_DEPTH)
+      } else if (source.id === 'nd-oilgas') {
+        props.api = text(attrs.api_no) || text(attrs.api)
+        props.name = text(attrs.well_name)
+        props.op = text(attrs.operator)
+        props.st = text(attrs.status)
+        props.use = text(attrs.well_type)
+        props.cty = text(attrs.County)
+        props.dep = text(attrs.td)
+        props.src = text(attrs.field_name)
+      } else if (source.id === 'sd-oilgas') {
+        props.api = text(attrs.API_Number) || text(attrs.Permit)
+        props.name = text(attrs.Well_Name)
+        props.op = text(attrs.Operator)
+        props.st = text(attrs.Well_AdminStatus)
+        props.use = text(attrs.Well_Type_Current)
+        props.cty = text(attrs.County)
+        const href = text(attrs.Scanned_Well_File_URL)
+        if (href.startsWith('https://')) props.doc = href
+      }
+    } else if (source.state === 'NE' && source.kind === 'wells') {
       props.id = text(attrs.RegistrationNumber) || text(attrs.WellID)
       props.cty = text(attrs.CountyName)
       props.gpm = text(attrs.PumpRate)
@@ -628,7 +714,7 @@ export function livePointsToGeoJSON(source: LiveSource, payload: unknown): { typ
       const href = text(attrs.link)
       if (href.startsWith('https://')) props.doc = href
     }
-    if (!props.id && !props.wr && !props.o) continue
+    if (!props.id && !props.wr && !props.o && !props.api) continue
     features.push({
       type: 'Feature',
       properties: props,
@@ -679,5 +765,5 @@ export function stateFeedNote(state: string, layers: readonly LiveCoverageLayer[
 }
 
 export function isLiveViewportDataset(dataset: string | null | undefined): boolean {
-  return dataset === 'parcels' || dataset === 'wells' || dataset === 'pods' || dataset === 'padus'
+  return dataset === 'parcels' || dataset === 'wells' || dataset === 'pods' || dataset === 'padus' || dataset === 'oilgas'
 }

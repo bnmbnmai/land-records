@@ -29,12 +29,14 @@ describe('live state feeds', () => {
   it('lists only verified public ArcGIS endpoints and keeps them viewport-scoped by state', () => {
     expect(LIVE_SOURCES.every(source => source.queryUrl.startsWith('https://'))).toBe(true)
     expect(liveSourcesForStates(['NE']).map(source => source.id).sort()).toEqual(['ne-parcels', 'ne-pods', 'ne-wells'])
-    expect(liveSourcesForStates(['TX']).map(source => source.id)).toEqual(['tx-wells'])
-    expect(liveSourcesForStates(['KS']).map(source => source.id).sort()).toEqual(['ks-pods', 'ks-wells'])
+    expect(liveSourcesForStates(['TX']).map(source => source.id)).toEqual(['tx-wells', 'tx-oilgas'])
+    expect(liveSourcesForStates(['KS']).map(source => source.id).sort()).toEqual(['ks-oilgas', 'ks-pods', 'ks-wells'])
+    expect(liveSourcesForStates(['OK']).map(source => source.id).sort()).toEqual(['ok-oilgas', 'ok-wells'])
+    expect(liveSourcesForStates(['ND']).map(source => source.id).sort()).toEqual(['nd-oilgas', 'nd-parcels'])
     expect(liveSourcesForStates(['NV']).map(source => source.id)).toEqual(['nv-parcels'])
     expect(liveSourcesForStates(['AZ']).map(source => source.id)).toEqual(['az-parcels'])
     expect(liveSourcesForStates(['CA']).map(source => source.id)).toEqual(['ca-parcels'])
-    expect(liveSourcesForStates(['SD']).map(source => source.id).sort()).toEqual(['sd-pods', 'sd-wells'])
+    expect(liveSourcesForStates(['SD']).map(source => source.id).sort()).toEqual(['sd-oilgas', 'sd-pods', 'sd-wells'])
     expect(liveSourcesForStates(['ID', 'CO'])).toEqual([])
     expect(liveSourcesForStates(['MI', 'FL'])).toEqual([])
     expect(liveParcelSource('WI')?.queryUrl).toContain('Wisconsin_Statewide_Parcels')
@@ -94,6 +96,14 @@ describe('live state feeds', () => {
         geometry: { x: -96.7, y: 40.81 },
       }],
     }).features[0]?.properties).toMatchObject({ wr: 'A-1', src: 'Platte River', cty: 'Lancaster' })
+
+    const txOil = LIVE_SOURCES.find(source => source.id === 'tx-oilgas')!
+    expect(livePointsToGeoJSON(txOil, {
+      features: [{
+        attributes: { UNIQID: 114, API: '32943124', GIS_WELL_NUMBER: '1', GIS_SYMBOL_DESCRIPTION: 'Oil Well' },
+        geometry: { x: -102.0039, y: 31.972 },
+      }],
+    }).features[0]?.properties).toMatchObject({ api: '32943124', name: '1', use: 'Oil Well' })
   })
 
   it('maps PAD-US fee fields and skips tiled western states', () => {

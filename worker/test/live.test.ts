@@ -34,6 +34,15 @@ describe('live state services', () => {
       cfs: 1.28,
     })).toMatchObject({ wr: '135-3', o: 'CITY OF PIERRE', src: 'GROUNDWATER', pd: '1955-11-22' })
     expect(isLiveQueryable(findLayer('sd-pods')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('tx-oilgas')!)).toBe(true)
+    expect(normalizeLiveProperties('ks-oilgas', {
+      API_NUMBER: '15-007-21448',
+      WELL_NAME: '1',
+      LEASE_NAME: 'Rucker',
+      OPERATOR_NAME: 'Example Operator',
+      STATUS2: 'Oil',
+      COUNTY: 'Barber',
+    })).toMatchObject({ api: '15-007-21448', op: 'Example Operator', cty: 'Barber' })
     expect(isLiveQueryable(findLayer('us-public-land')!)).toBe(false)
   })
 
