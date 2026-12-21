@@ -180,6 +180,18 @@ describe('hunting units and public access', () => {
     expect(recordFromPayload('nv-wma', {
       features: [{ attributes: { WMA_NAME: 'Mason Valley', WMA_CODE: ' ', STATUS: 'Designated', GISACRES: 1200 } }],
     })).toMatchObject({ name: 'Mason Valley', note: 'Designated', acres: '1,200', unit: '' })
+    expect(recordFromPayload('ia-hunt', {
+      features: [{ attributes: { AREA_NAME: 'Adair Wildlife Area', MANAGE: 'Iowa DNR', County: 'Adair', Acres: 120, Hunt_Atlas_Link: 'https://test-8.iowadnr.gov/maps/huntingatlas', Atlas_Link: 'https://www.arcgis.com/apps/webappviewer/index.html?id=f9161b90cddb4fcfb35a96901882a4b7' } }],
+    })).toMatchObject({ name: 'Adair Wildlife Area', acres: '120', href: 'https://www.arcgis.com/apps/webappviewer/index.html?id=f9161b90cddb4fcfb35a96901882a4b7' })
+    expect(recordFromPayload('in-wma', {
+      features: [{ attributes: { unitname: 'Example FWA', manager: 'DNR STATE PARKS', acres: 10 } }],
+    })).toBeNull()
+    expect(recordFromPayload('mo-wma', {
+      features: [{ attributes: { Area_Name: 'Fountain Grove CA', OFF_Name: 'Fountain Grove Conservation Area', County: 'Linn', Acreage: 100, Public_Site: 'Y', Display: 'Y' } }],
+    })).toMatchObject({ name: 'Fountain Grove Conservation Area', note: 'Linn' })
+    expect(recordFromPayload('mn-rim', {
+      features: [{ attributes: { ease_num: '12-34', ease_acres: 40, swcd_name: 'Rice', ease_type: 'RIM' } }],
+    })).toMatchObject({ name: 'RIM 12-34', acres: '40' })
     expect(recordFromPayload('id-fish', {
       features: [{ attributes: { site_name: 'Moyie River', status: 'Inactive', public_info_notes: 'Hidden' } }],
     })).toBeNull()
@@ -380,6 +392,7 @@ describe('hunting units and public access', () => {
       'or-wildlife', 'nv-wma', 'co-walkin', 'wy-paa', 'wy-wif', 'mt-fas', 'id-fish', 'ut-wma', 'blm-access',
       'az-wma', 'az-trust', 'wa-access', 'wa-wla', 'wa-dnr', 'nm-trust', 'nm-access', 'ca-wildlife',
       'ca-reserve', 'ca-access',
+      'ia-hunt', 'mn-wma', 'wi-access', 'il-hunt', 'in-wma', 'oh-wma', 'mi-hunt', 'mo-wma',
     ]
     for (const id of ids) {
       const layer = registry.layers.find(item => item.id === id)
@@ -398,11 +411,13 @@ describe('hunting units and public access', () => {
     expect(hunting.map(layer => layer.id).sort()).toEqual([
       'az-gmu', 'az-trust', 'az-wma', 'blm-access', 'blm-gtlf', 'blm-sma', 'ca-access', 'ca-deer', 'ca-reserve',
       'ca-wildlife', 'co-gmu', 'co-migration', 'co-sage-grouse', 'co-swa', 'co-trust', 'co-walkin', 'co-winter-elk', 'co-winter-moose',
-      'co-winter-mule-deer', 'co-winter-pronghorn', 'id-access', 'id-fish', 'id-gmu', 'id-migration', 'id-sage-grouse',
+      'co-winter-mule-deer', 'co-winter-pronghorn', 'ia-hunt', 'id-access', 'id-fish', 'id-gmu', 'id-migration', 'id-sage-grouse',
+      'il-hunt', 'in-wma', 'mi-hunt', 'mn-wma', 'mo-wma',
       'mt-block', 'mt-fas', 'mt-hunt', 'mt-sage-grouse', 'mt-winter-elk', 'mt-winter-moose',
       'mt-winter-mule-deer', 'mt-winter-pronghorn', 'nifc-fires', 'nm-access', 'nm-gmu', 'nm-trust', 'nv-hunt', 'nv-wma',
-      'nwi-wetlands', 'or-access', 'or-wildlife', 'or-wmu', 'usfs-mvum', 'usfws-critical-habitat', 'ut-gmu', 'ut-sage-grouse', 'ut-winter-elk', 'ut-winter-moose',
+      'nwi-wetlands', 'oh-wma', 'or-access', 'or-wildlife', 'or-wmu', 'usfs-mvum', 'usfws-critical-habitat', 'ut-gmu', 'ut-sage-grouse', 'ut-winter-elk', 'ut-winter-moose',
       'ut-winter-mule-deer', 'ut-winter-pronghorn', 'ut-wma', 'wa-access', 'wa-dnr', 'wa-gmu', 'wa-wla',
+      'wi-access',
       'wy-elk', 'wy-hma', 'wy-migration', 'wy-paa', 'wy-walkin', 'wy-wif',
     ])
     const share = parseShare('')

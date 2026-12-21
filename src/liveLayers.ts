@@ -12,7 +12,7 @@ export const STATE_FEED_COMING_SOON = 'Federal layers active; state parcel/water
 /** Tile archives already cover these states. Live PAD-US fills the rest. */
 export const PADUS_TILE_STATES = ['ID', 'CO', 'UT', 'MT', 'WY', 'OR', 'NV'] as const
 
-export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus'
+export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus' | 'afo' | 'oilgas'
 
 export interface LiveSource {
   id: string
@@ -227,6 +227,69 @@ export const LIVE_SOURCES: LiveSource[] = [
     outFields: 'permit,name,status,use_,priority,source,cfs,acres,county,link',
     attribution: 'South Dakota Department of Agriculture and Natural Resources',
     note: 'South Dakota water-right points publish the permit number, holder, status, use, priority date, source, and diversion rate.',
+  },
+  {
+    id: 'ia-wells',
+    state: 'IA',
+    kind: 'wells',
+    queryUrl: 'https://programs.iowadnr.gov/geospatial/rest/services/Agriculture/AnimalFeedingOperations/MapServer/2',
+    outFields: 'WELLID,OWNER_NAME,COUNTY,DEPTH,WELL_TYPE,LOCATION',
+    attribution: 'Iowa Department of Natural Resources',
+    note: 'Iowa well points from the DNR AFO siting atlas publish well id, owner, county, depth, and well type.',
+  },
+  {
+    id: 'mn-wells',
+    state: 'MN',
+    kind: 'wells',
+    queryUrl: 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_health/water_well_information_non_pws/FeatureServer/1',
+    outFields: 'unique_no,wellname,county_c,depth_comp,depth_drll,use_c,aquifer,logurl',
+    attribution: 'Minnesota Department of Health and Minnesota Geological Survey',
+    note: 'Minnesota County Well Index wells publish the unique number, well name, depth, use, and aquifer. Public water supply wells stay off this public layer.',
+  },
+  {
+    id: 'ia-afo',
+    state: 'IA',
+    kind: 'afo',
+    queryUrl: 'https://programs.iowadnr.gov/geospatial/rest/services/Agriculture/AnimalFeedingOperations/MapServer/3',
+    outFields: 'progid,stfacid,facName,countyName,opStatus,OperatType,AnimalUnit',
+    attribution: 'Iowa Department of Natural Resources',
+    note: 'Iowa animal feeding operations publish the facility name, county, status, operation type, and animal units.',
+  },
+  {
+    id: 'mn-feedlots',
+    state: 'MN',
+    kind: 'afo',
+    queryUrl: 'https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_feedlots/FeatureServer/0',
+    outFields: 'num_reg,name,county_name,status_fdlt,cafo_flag,au_count,primary_stock',
+    attribution: 'Minnesota Pollution Control Agency',
+    note: 'Minnesota feedlots publish the registration number, facility name, county, status, CAFO flag, and animal units.',
+  },
+  {
+    id: 'oh-oilgas',
+    state: 'OH',
+    kind: 'oilgas',
+    queryUrl: 'https://gis.ohiodnr.gov/arcgis/rest/services/DOG_Services/Oilgas_Wells_public/MapServer/0',
+    outFields: 'API_WELLNO,WELL_NM,CO_NAME,WL_CNTY,WL_STATUS_DESC,MapSymbol_DESC',
+    attribution: 'Ohio Department of Natural Resources Division of Oil and Gas Resources Management',
+    note: 'Ohio oil and gas wells publish the API number, well name, operator, county, and status.',
+  },
+  {
+    id: 'mi-oilgas',
+    state: 'MI',
+    kind: 'oilgas',
+    queryUrl: 'https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/GrmdOpenData/MapServer/10',
+    outFields: 'api_num,WellName,CompanyName,CountyName,WellStatus,WellType,DTD',
+    attribution: 'Michigan Department of Environment, Great Lakes, and Energy',
+    note: 'Michigan oil, gas, and mineral wells publish the API number, well name, company, county, status, type, and depth.',
+  },
+  {
+    id: 'il-oilgas',
+    state: 'IL',
+    kind: 'oilgas',
+    queryUrl: 'https://maps.isgs.illinois.edu/arcgis/rest/services/ILOIL/Wells/MapServer/8',
+    outFields: 'API_NUMBER,FARM_NAME,COMPANY_NAME,STATUS_TEXT,TOTAL_DEPTH,DataSummary',
+    attribution: 'Illinois State Geological Survey',
+    note: 'Illinois oil and gas wells publish the API number, farm name, company, status, and total depth.',
   },
 ]
 
@@ -627,8 +690,62 @@ export function livePointsToGeoJSON(source: LiveSource, payload: unknown): { typ
       props.cty = text(attrs.county)
       const href = text(attrs.link)
       if (href.startsWith('https://')) props.doc = href
+    } else if (source.id === 'ia-wells') {
+      props.id = text(attrs.WELLID)
+      props.o = text(attrs.OWNER_NAME)
+      props.cty = text(attrs.COUNTY)
+      props.dep = text(attrs.DEPTH)
+      props.use = text(attrs.WELL_TYPE)
+    } else if (source.id === 'mn-wells') {
+      props.id = text(attrs.unique_no)
+      props.o = text(attrs.wellname)
+      props.cty = text(attrs.county_c)
+      props.dep = text(attrs.depth_comp) || text(attrs.depth_drll)
+      props.use = text(attrs.use_c)
+      props.src = text(attrs.aquifer)
+      const href = text(attrs.logurl)
+      if (href.startsWith('https://')) props.doc = href
+    } else if (source.id === 'ia-afo') {
+      props.id = text(attrs.progid) || text(attrs.stfacid)
+      props.name = text(attrs.facName)
+      props.cty = text(attrs.countyName)
+      props.st = text(attrs.opStatus)
+      props.use = text(attrs.OperatType)
+      props.au = text(attrs.AnimalUnit)
+    } else if (source.id === 'mn-feedlots') {
+      props.id = text(attrs.num_reg)
+      props.name = text(attrs.name)
+      props.cty = text(attrs.county_name)
+      props.st = text(attrs.status_fdlt)
+      props.use = text(attrs.primary_stock)
+      props.au = text(attrs.au_count)
+      const cafo = text(attrs.cafo_flag)
+      if (cafo) props.note = cafo
+    } else if (source.id === 'oh-oilgas') {
+      props.id = text(attrs.API_WELLNO)
+      props.name = text(attrs.WELL_NM)
+      props.o = text(attrs.CO_NAME)
+      props.cty = text(attrs.WL_CNTY)
+      props.st = text(attrs.WL_STATUS_DESC)
+      props.use = text(attrs.MapSymbol_DESC)
+    } else if (source.id === 'mi-oilgas') {
+      props.id = text(attrs.api_num)
+      props.name = text(attrs.WellName)
+      props.o = text(attrs.CompanyName)
+      props.cty = text(attrs.CountyName)
+      props.st = text(attrs.WellStatus)
+      props.use = text(attrs.WellType)
+      props.dep = text(attrs.DTD)
+    } else if (source.id === 'il-oilgas') {
+      props.id = text(attrs.API_NUMBER)
+      props.name = text(attrs.FARM_NAME)
+      props.o = text(attrs.COMPANY_NAME)
+      props.st = text(attrs.STATUS_TEXT)
+      props.dep = text(attrs.TOTAL_DEPTH)
+      const href = text(attrs.DataSummary)
+      if (href.startsWith('https://')) props.doc = href
     }
-    if (!props.id && !props.wr && !props.o) continue
+    if (!props.id && !props.wr && !props.o && !props.name) continue
     features.push({
       type: 'Feature',
       properties: props,
@@ -680,4 +797,5 @@ export function stateFeedNote(state: string, layers: readonly LiveCoverageLayer[
 
 export function isLiveViewportDataset(dataset: string | null | undefined): boolean {
   return dataset === 'parcels' || dataset === 'wells' || dataset === 'pods' || dataset === 'padus'
+    || dataset === 'afo' || dataset === 'oilgas'
 }

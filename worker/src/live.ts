@@ -8,7 +8,7 @@ import type { LayerQueryResult, MatchedFeature } from './pmtiles'
 
 const PII_KEY = /(mail|phone|email|owner_?add|ownadd|mailaddres|mailcity|mailstate|mailzip|owner_city|owner_address|pstladress|own_add|situs|address)/i
 
-const LIVE_DATASETS = new Set(['parcels', 'wells', 'pods'])
+const LIVE_DATASETS = new Set(['parcels', 'wells', 'pods', 'afo', 'oilgas'])
 
 export function isLiveQueryable(layer: RegistryLayer): boolean {
   if (layer.kind !== 'service' || !layer.sourceUrl) return false
@@ -121,6 +121,56 @@ export function normalizeLiveProperties(layerId: string, raw: Record<string, unk
     props.ac = text(attrs.acres)
     props.cty = text(attrs.county)
     const href = text(attrs.link)
+    if (href.startsWith('https://')) props.doc = href
+  } else if (layerId === 'ia-wells') {
+    props.id = text(attrs.WELLID)
+    props.o = text(attrs.OWNER_NAME)
+    props.cty = text(attrs.COUNTY)
+    props.dep = text(attrs.DEPTH)
+    props.use = text(attrs.WELL_TYPE)
+  } else if (layerId === 'mn-wells') {
+    props.id = text(attrs.unique_no)
+    props.o = text(attrs.wellname)
+    props.cty = text(attrs.county_c)
+    props.dep = text(attrs.depth_comp) || text(attrs.depth_drll)
+    props.use = text(attrs.use_c)
+    props.src = text(attrs.aquifer)
+  } else if (layerId === 'ia-afo') {
+    props.id = text(attrs.progid) || text(attrs.stfacid)
+    props.name = text(attrs.facName)
+    props.cty = text(attrs.countyName)
+    props.st = text(attrs.opStatus)
+    props.use = text(attrs.OperatType)
+    props.au = text(attrs.AnimalUnit)
+  } else if (layerId === 'mn-feedlots') {
+    props.id = text(attrs.num_reg)
+    props.name = text(attrs.name)
+    props.cty = text(attrs.county_name)
+    props.st = text(attrs.status_fdlt)
+    props.use = text(attrs.primary_stock)
+    props.au = text(attrs.au_count)
+  } else if (layerId === 'oh-oilgas') {
+    props.id = text(attrs.API_WELLNO)
+    props.name = text(attrs.WELL_NM)
+    props.o = text(attrs.CO_NAME)
+    props.cty = text(attrs.WL_CNTY)
+    props.st = text(attrs.WL_STATUS_DESC)
+    props.use = text(attrs.MapSymbol_DESC)
+  } else if (layerId === 'mi-oilgas') {
+    props.id = text(attrs.api_num)
+    props.name = text(attrs.WellName)
+    props.o = text(attrs.CompanyName)
+    props.cty = text(attrs.CountyName)
+    props.st = text(attrs.WellStatus)
+    props.use = text(attrs.WellType)
+    props.dep = text(attrs.DTD)
+  } else if (layerId === 'il-oilgas') {
+    props.id = text(attrs.API_NUMBER)
+    props.name = text(attrs.FARM_NAME)
+    props.o = text(attrs.COMPANY_NAME)
+    props.st = text(attrs.STATUS_TEXT)
+    props.dep = text(attrs.TOTAL_DEPTH)
+    const href = text(attrs.DataSummary)
     if (href.startsWith('https://')) props.doc = href
   } else {
     Object.assign(props, attrs)

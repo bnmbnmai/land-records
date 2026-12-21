@@ -23726,6 +23726,1594 @@
         }
       ],
       "ready": true
+    },
+    {
+      "id": "ia-hunt",
+      "title": "Public hunting areas",
+      "state": "IA",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://programs.iowadnr.gov/geospatial/rest/services/Recreation/Recreation/MapServer/9",
+      "officialRecord": "https://programs.iowadnr.gov/maps/huntingatlas",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Iowa Department of Natural Resources",
+      "disclaimer": "Iowa public hunting areas are requested for the current view. Local signs and regulations apply. A polygon is not permission to enter.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Public hunting area",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "mn-wma",
+      "title": "Wildlife management areas",
+      "state": "MN",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_dnr/bdry_dnr_wildlife_mgmt_areas_pub/FeatureServer/0",
+      "officialRecord": "https://www.dnr.state.mn.us/wmas/index.html",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Minnesota Department of Natural Resources",
+      "disclaimer": "Publicly accessible wildlife management areas are requested for the current view. Boundaries are for general reference and are not a legal survey.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Wildlife management area",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "wi-access",
+      "title": "DNR managed lands",
+      "state": "WI",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://dnrmaps.wi.gov/arcgis/rest/services/LF_DML/LF_DNR_MGD_PROP_WTM_Ext/MapServer/0",
+      "officialRecord": "https://dnr.wisconsin.gov/topic/fl/RealEstate/PALApplication",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Wisconsin Department of Natural Resources",
+      "disclaimer": "Wisconsin DNR managed lands are requested for the current view. Public access notes follow the published property record. A polygon is not a permit.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "DNR managed land",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "il-hunt",
+      "title": "Public hunting sites",
+      "state": "IL",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://maps.dnr.illinois.gov/geoservices/rest/services/BaseLayers/MapServer/11",
+      "officialRecord": "https://dnr.illinois.gov/hunting.html",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Illinois Department of Natural Resources",
+      "disclaimer": "Illinois DNR fish and wildlife areas, state habitat areas, conservation areas, and state forests are requested for the current view. Site rules control.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Public hunting site",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "in-wma",
+      "title": "Fish and wildlife areas",
+      "state": "IN",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://gisdata.in.gov/server/rest/services/Hosted/ManagedLands_DNR_Open/FeatureServer/0",
+      "officialRecord": "https://www.in.gov/dnr/fish-and-wildlife/",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Indiana Department of Natural Resources",
+      "disclaimer": "Indiana DNR fish and wildlife managed lands are requested for the current view. Access follows the published regulations for that property.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Fish and wildlife area",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "oh-wma",
+      "title": "Wildlife areas",
+      "state": "OH",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://gis2.ohiodnr.gov/arcgis/rest/services/OIT_Services/ODNR_ODNR_Lands_Public_nolakes/FeatureServer/8",
+      "officialRecord": "https://ohiodnr.gov/discover-and-learn/safety-conservation/about-odnr/wildlife",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Ohio Department of Natural Resources",
+      "disclaimer": "Ohio Division of Wildlife lands are requested for the current view. A polygon is not permission to enter. Follow the rules posted for that area.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Wildlife area",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "mi-hunt",
+      "title": "DNR hunting lands",
+      "state": "MI",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/ArcGIS/rest/services/DNRBoundariesParksHuntableLandsOPENDATA/FeatureServer/2",
+      "officialRecord": "https://www.michigan.gov/dnr/things-to-do/hunting",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Michigan Department of Natural Resources",
+      "disclaimer": "Michigan DNR hunting-land boundaries are requested for the current view. Hunt and trap status is the published field for that unit.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "DNR hunting land",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "mo-wma",
+      "title": "Conservation areas",
+      "state": "MO",
+      "kind": "service",
+      "group": "hunting",
+      "sourceUrl": "https://gisblue.mdc.mo.gov/arcgis/rest/services/Discover_Nature/MDC_Administrative_Areas/FeatureServer/5",
+      "officialRecord": "https://mdc.mo.gov/discover-nature/places",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Missouri Department of Conservation",
+      "disclaimer": "Missouri conservation areas open to the public are requested for the current view. Area regulations control. A polygon is not a survey.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "Conservation area",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "ia-wells",
+      "title": "Wells",
+      "state": "IA",
+      "kind": "service",
+      "group": "water",
+      "sourceUrl": "https://programs.iowadnr.gov/geospatial/rest/services/Agriculture/AnimalFeedingOperations/MapServer/2",
+      "officialRecord": "https://programs.iowadnr.gov/geospatial/rest/services/Agriculture/AnimalFeedingOperations/MapServer/2",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Iowa Department of Natural Resources",
+      "disclaimer": "Iowa well points from the DNR AFO siting atlas publish well id, owner, county, depth, and well type.",
+      "names": "show",
+      "namesNote": "Owner is the published well owner or well name field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "wells",
+      "count": null,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Well",
+          "color": "#8e44ad",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#8e44ad",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "wells",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "mn-wells",
+      "title": "Wells",
+      "state": "MN",
+      "kind": "service",
+      "group": "water",
+      "sourceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_health/water_well_information_non_pws/FeatureServer/1",
+      "officialRecord": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_health/water_well_information_non_pws/FeatureServer/1",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Minnesota Department of Health and Minnesota Geological Survey",
+      "disclaimer": "Minnesota County Well Index wells publish the unique number, well name, depth, use, and aquifer. Public water supply wells stay off this public layer.",
+      "names": "show",
+      "namesNote": "Owner is the published well owner or well name field when the service includes it.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "wells",
+      "count": null,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Well",
+          "color": "#8e44ad",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.1,
+              13,
+              2.4
+            ],
+            "circle-color": "#8e44ad",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "wells",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "ia-afo",
+      "title": "Animal feeding operations",
+      "state": "IA",
+      "kind": "service",
+      "group": "field",
+      "sourceUrl": "https://programs.iowadnr.gov/geospatial/rest/services/Agriculture/AnimalFeedingOperations/MapServer/3",
+      "officialRecord": "https://programs.iowadnr.gov/maps/AFOAtlas",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Iowa Department of Natural Resources",
+      "disclaimer": "Iowa animal feeding operations publish the facility name, county, status, operation type, and animal units. Site streets stay out.",
+      "names": "show",
+      "namesNote": "Facility, operator, or company names are shown as published. Mailing addresses, phones, and emails stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "afo",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "legend": [
+        {
+          "label": "Animal feeding operation",
+          "color": "#b45309",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.4,
+              13,
+              3.2
+            ],
+            "circle-color": "#b45309",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "afo",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "mn-feedlots",
+      "title": "Feedlots",
+      "state": "MN",
+      "kind": "service",
+      "group": "field",
+      "sourceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_pca/env_feedlots/FeatureServer/0",
+      "officialRecord": "https://www.pca.state.mn.us/business-with-us/feedlots",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Minnesota Pollution Control Agency",
+      "disclaimer": "Minnesota feedlots publish the registration number, facility name, county, status, CAFO flag, and animal units. Owner phones and mailing addresses stay out.",
+      "names": "show",
+      "namesNote": "Facility, operator, or company names are shown as published. Mailing addresses, phones, and emails stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "afo",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "legend": [
+        {
+          "label": "Feedlot",
+          "color": "#b45309",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.4,
+              13,
+              3.2
+            ],
+            "circle-color": "#b45309",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "afo",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "oh-oilgas",
+      "title": "Oil and gas wells",
+      "state": "OH",
+      "kind": "service",
+      "group": "infrastructure",
+      "sourceUrl": "https://gis.ohiodnr.gov/arcgis/rest/services/DOG_Services/Oilgas_Wells_public/MapServer/0",
+      "officialRecord": "https://ohiodnr.gov/discover-and-learn/safety-conservation/about-odnr/oil-gas",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Ohio Department of Natural Resources Division of Oil and Gas Resources Management",
+      "disclaimer": "Ohio oil and gas wells publish the API number, well name, operator, county, and status. Operator phones and addresses stay out.",
+      "names": "show",
+      "namesNote": "Facility, operator, or company names are shown as published. Mailing addresses, phones, and emails stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#1d4ed8",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.4,
+              13,
+              3.2
+            ],
+            "circle-color": "#1d4ed8",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "mi-oilgas",
+      "title": "Oil and gas wells",
+      "state": "MI",
+      "kind": "service",
+      "group": "infrastructure",
+      "sourceUrl": "https://gisagoegle.state.mi.us/arcgis/rest/services/EGLE/GrmdOpenData/MapServer/10",
+      "officialRecord": "https://www.michigan.gov/egle/about/organization/geologic-resources-management",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Michigan Department of Environment, Great Lakes, and Energy",
+      "disclaimer": "Michigan oil, gas, and mineral wells publish the API number, well name, company, county, status, type, and depth.",
+      "names": "show",
+      "namesNote": "Facility, operator, or company names are shown as published. Mailing addresses, phones, and emails stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#1d4ed8",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.4,
+              13,
+              3.2
+            ],
+            "circle-color": "#1d4ed8",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "il-oilgas",
+      "title": "Oil and gas wells",
+      "state": "IL",
+      "kind": "service",
+      "group": "infrastructure",
+      "sourceUrl": "https://maps.isgs.illinois.edu/arcgis/rest/services/ILOIL/Wells/MapServer/8",
+      "officialRecord": "https://www.isgs.illinois.edu/il-oil-and-gas-resources",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Illinois State Geological Survey",
+      "disclaimer": "Illinois oil and gas wells publish the API number, farm name, company, status, and total depth.",
+      "names": "show",
+      "namesNote": "Facility, operator, or company names are shown as published. Mailing addresses, phones, and emails stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "oilgas",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "legend": [
+        {
+          "label": "Oil and gas well",
+          "color": "#1d4ed8",
+          "shape": "circle",
+          "stroke": "#ffffff",
+          "small": true
+        }
+      ],
+      "styles": [
+        {
+          "type": "circle",
+          "minzoom": 8,
+          "paint": {
+            "circle-radius": [
+              "interpolate",
+              [
+                "linear"
+              ],
+              [
+                "zoom"
+              ],
+              8,
+              1.4,
+              13,
+              3.2
+            ],
+            "circle-color": "#1d4ed8",
+            "circle-opacity": 0.95,
+            "circle-stroke-width": 0.8,
+            "circle-stroke-color": "#ffffff"
+          }
+        }
+      ],
+      "ready": true,
+      "service": {
+        "mode": "viewport",
+        "dataset": "oilgas",
+        "minzoom": 8
+      }
+    },
+    {
+      "id": "mn-rim",
+      "title": "RIM conservation easements",
+      "state": "MN",
+      "kind": "service",
+      "group": "grazing",
+      "sourceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_bwsr/bdry_bwsr_rim_cons_easements/FeatureServer/0",
+      "officialRecord": "https://bwsr.state.mn.us/rim",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Minnesota Board of Water and Soil Resources",
+      "disclaimer": "Minnesota RIM conservation easements are requested for the current view. The polygon is the published easement boundary, not a survey.",
+      "names": "hide",
+      "namesNote": "The label is the published area name. Contact names, phones, and mailing addresses stay out.",
+      "fetched": null,
+      "tilePath": null,
+      "dataPath": null,
+      "sourceLayer": "access",
+      "count": null,
+      "bytes": null,
+      "defaultOn": false,
+      "ready": true,
+      "legend": [
+        {
+          "label": "RIM conservation easement",
+          "color": "#9333ea",
+          "shape": "square",
+          "opacity": 0.35
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "minzoom": 7,
+          "paint": {
+            "fill-color": "#9333ea",
+            "fill-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "type": "line",
+          "minzoom": 7,
+          "paint": {
+            "line-color": "#9333ea",
+            "line-width": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              2.25,
+              1.5
+            ],
+            "line-opacity": [
+              "case",
+              [
+                "any",
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "hover"
+                  ],
+                  false
+                ],
+                [
+                  "boolean",
+                  [
+                    "feature-state",
+                    "selected"
+                  ],
+                  false
+                ]
+              ],
+              1,
+              0.9
+            ]
+          }
+        }
+      ],
+      "service": {
+        "mode": "viewport",
+        "dataset": "access",
+        "minzoom": 7,
+        "stack": "under"
+      }
+    },
+    {
+      "id": "mn-districts",
+      "title": "Watershed districts",
+      "state": "MN",
+      "kind": "geojson",
+      "group": "water",
+      "sourceUrl": "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_bwsr/bdry_watershed_mgmt_dist_orgs/FeatureServer/0",
+      "officialRecord": "https://bwsr.state.mn.us/watershed-districts",
+      "license": "Free to view with attribution. This project does not sell these records.",
+      "attribution": "Minnesota Board of Water and Soil Resources",
+      "disclaimer": "Minnesota watershed district and watershed management organization boundaries.",
+      "names": "show",
+      "namesNote": "Boundary names are the published agency names. There is no owner field.",
+      "fetched": "2026-12-21",
+      "tilePath": null,
+      "dataPath": "/data/mn-districts.geojson",
+      "sourceLayer": null,
+      "count": 64,
+      "bytes": null,
+      "defaultOn": true,
+      "legend": [
+        {
+          "label": "Watershed district",
+          "color": "#64748b",
+          "shape": "outline"
+        }
+      ],
+      "styles": [
+        {
+          "type": "fill",
+          "paint": {
+            "fill-color": "#64748b",
+            "fill-opacity": 0
+          }
+        },
+        {
+          "type": "line",
+          "paint": {
+            "line-color": "#64748b",
+            "line-width": 1.25
+          }
+        }
+      ],
+      "ready": true
     }
   ],
   "groups": [

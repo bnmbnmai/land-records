@@ -36,7 +36,12 @@ describe('live state feeds', () => {
     expect(liveSourcesForStates(['CA']).map(source => source.id)).toEqual(['ca-parcels'])
     expect(liveSourcesForStates(['SD']).map(source => source.id).sort()).toEqual(['sd-pods', 'sd-wells'])
     expect(liveSourcesForStates(['ID', 'CO'])).toEqual([])
-    expect(liveSourcesForStates(['MI', 'FL'])).toEqual([])
+    expect(liveSourcesForStates(['MI']).map(source => source.id)).toEqual(['mi-oilgas'])
+    expect(liveSourcesForStates(['FL'])).toEqual([])
+    expect(liveSourcesForStates(['IA']).map(source => source.id).sort()).toEqual(['ia-afo', 'ia-wells'])
+    expect(liveSourcesForStates(['MN']).map(source => source.id).sort()).toEqual(['mn-feedlots', 'mn-parcels', 'mn-wells'])
+    expect(liveSourcesForStates(['OH']).map(source => source.id).sort()).toEqual(['oh-oilgas', 'oh-parcels'])
+    expect(liveSourcesForStates(['IL']).map(source => source.id)).toEqual(['il-oilgas'])
     expect(liveParcelSource('WI')?.queryUrl).toContain('Wisconsin_Statewide_Parcels')
     expect(liveViewUrl(liveParcelSource('WI')!, -89.42, 43.06, -89.38, 43.09)).toContain('resultRecordCount=800')
     expect(liveViewUrl(LIVE_SOURCES.find(source => source.id === 'oh-parcels')!, -83.01, 39.95, -82.99, 39.97)).not.toContain('resultRecordCount')
@@ -68,6 +73,35 @@ describe('live state feeds', () => {
       pid: '00101510050000',
       county: 'SACRAMENTO',
     })
+  })
+
+  it('normalizes Midwest well, feedlot, and oil and gas attributes', () => {
+    const iaWells = LIVE_SOURCES.find(source => source.id === 'ia-wells')!
+    expect(livePointsToGeoJSON(iaWells, {
+      features: [{
+        attributes: { WELLID: '12345', OWNER_NAME: 'Example Owner', COUNTY: 'Story', DEPTH: 80, WELL_TYPE: 'Private' },
+        geometry: { x: -93.62, y: 42.03 },
+      }],
+    }).features[0]?.properties).toMatchObject({ id: '12345', o: 'Example Owner', cty: 'Story', dep: '80' })
+
+    const feedlots = LIVE_SOURCES.find(source => source.id === 'mn-feedlots')!
+    expect(livePointsToGeoJSON(feedlots, {
+      features: [{
+        attributes: { num_reg: 'MN-1', name: 'Example Feedlot', county_name: 'Stearns', status_fdlt: 'Active', au_count: 400, phone_feedlot: '555-0100' },
+        geometry: { x: -94.16, y: 45.56 },
+      }],
+    }).features[0]?.properties).toMatchObject({ id: 'MN-1', name: 'Example Feedlot', au: '400' })
+    expect(JSON.stringify(livePointsToGeoJSON(feedlots, {
+      features: [{ attributes: { num_reg: 'MN-1', name: 'Example Feedlot', phone_feedlot: '555-0100' }, geometry: { x: -94.16, y: 45.56 } }],
+    }))).not.toContain('555-0100')
+
+    const ohio = LIVE_SOURCES.find(source => source.id === 'oh-oilgas')!
+    expect(livePointsToGeoJSON(ohio, {
+      features: [{
+        attributes: { API_WELLNO: '3400123456', WELL_NM: 'Example 1', CO_NAME: 'Example Energy', WL_CNTY: 'Carroll', WL_STATUS_DESC: 'Producing' },
+        geometry: { x: -81.09, y: 40.57 },
+      }],
+    }).features[0]?.properties).toMatchObject({ id: '3400123456', name: 'Example 1', o: 'Example Energy', st: 'Producing' })
   })
 
   it('normalizes Great Plains well and diversion attributes for the detail card', () => {

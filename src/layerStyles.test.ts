@@ -60,9 +60,9 @@ describe('shared kind paint', () => {
     expect(painted.map(layer => layer.id).sort()).toEqual([
       'az-basins', 'az-easements', 'az-grazing', 'az-parcels', 'az-pods', 'az-public-land', 'az-wells', 'ca-basins', 'ca-easements', 'ca-grazing', 'ca-parcels', 'ca-pods', 'ca-public-land', 'ca-wells',
       'co-districts', 'co-easements', 'co-grazing', 'co-parcels', 'co-pods', 'co-pou', 'co-public-land', 'co-wells',
-      'id-basins', 'id-easements', 'id-grazing', 'id-parcels', 'id-pods', 'id-pou', 'id-public-land', 'id-wells',
+      'ia-wells', 'id-basins', 'id-easements', 'id-grazing', 'id-parcels', 'id-pods', 'id-pou', 'id-public-land', 'id-wells',
       'in-parcels', 'ks-districts', 'ks-pods', 'ks-wells',
-      'mn-parcels',
+      'mn-districts', 'mn-parcels', 'mn-wells',
       'mt-basins', 'mt-easements', 'mt-grazing', 'mt-parcels', 'mt-pods', 'mt-pou', 'mt-public-land', 'mt-wells',
       'nc-parcels', 'nd-parcels', 'ne-districts', 'ne-parcels', 'ne-pods', 'ne-wells',
       'nfhl-flood', 'nhd-canals', 'nhd-streams', 'nhd-waterbodies',
