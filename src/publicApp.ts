@@ -8091,7 +8091,17 @@ function saveCurrentFeed() {
   }
   const area = currentDraftArea()
   if (!area) {
-    const message = smartFeedPrompt() || (
+    const mode = watchMode()
+    const noAreaMessage = mode === 'polygon'
+      ? (smartFeedDraw.length > 0
+        ? 'Add at least 3 corners to the drawn area, then Save area.'
+        : 'Draw an area on the map first, then Save area.')
+      : mode === 'boundary'
+        ? 'Click a published boundary on the map, or pick one from the list.'
+        : smartFeedPin
+          ? ''
+          : 'Click the map to place a pin.'
+    const message = (!draftGeometry() && noAreaMessage) || smartFeedPrompt() || (
       selectedTopics().length
         ? (watchMode() === 'polygon'
           ? (smartFeedDraw.length > 0
