@@ -12,7 +12,7 @@ export const STATE_FEED_COMING_SOON = 'Federal layers active; state parcel/water
 /** Tile archives already cover these states. Live PAD-US fills the rest. */
 export const PADUS_TILE_STATES = ['ID', 'CO', 'UT', 'MT', 'WY', 'OR', 'NV'] as const
 
-export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus' | 'afo' | 'oilgas'
+export type LiveKind = 'parcels' | 'wells' | 'pods' | 'padus' | 'afo' | 'oilgas' | 'ogwells' | 'springs'
 
 export interface LiveSource {
   id: string
@@ -24,6 +24,8 @@ export interface LiveSource {
   note: string
   omitRecordCount?: boolean
   timeoutMs?: number
+  /** SONRIS repeats Access-Control-Allow-Origin, so the browser loads this source as JSONP. */
+  jsonp?: boolean
 }
 
 export interface LiveCoverageLayer {
@@ -422,6 +424,92 @@ export const LIVE_SOURCES: LiveSource[] = [
     attribution: 'South Dakota Geological Survey',
     note: 'South Dakota Geological Survey oil and gas wells.',
   },
+  {
+    id: 'fl-parcels',
+    state: 'FL',
+    kind: 'parcels',
+    queryUrl: 'https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0',
+    outFields: 'PARCEL_ID,OWN_NAME,PHY_ADDR1,PHY_CITY,CO_NO,JV,LND_VAL,AV_SD',
+    attribution: 'Florida Department of Revenue',
+    note: 'Florida statewide cadastral parcels publish parcel id, owner, situs, county number, and assessed values. Mailing addresses stay out.',
+    omitRecordCount: true,
+    timeoutMs: 25000,
+  },
+  {
+    id: 'ar-parcels',
+    state: 'AR',
+    kind: 'parcels',
+    queryUrl: 'https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6',
+    outFields: 'parcelid,ownername,adrlabel,landvalue,impvalue,totalvalue',
+    attribution: 'Arkansas GIS Office',
+    note: 'Arkansas statewide parcels publish parcel id, owner, situs, and assessed values.',
+  },
+  {
+    id: 'tn-parcels',
+    state: 'TN',
+    kind: 'parcels',
+    queryUrl: 'https://services1.arcgis.com/YuVBSS7Y1of2Qud1/arcgis/rest/services/Tennessee_Property_Boundaries_Public_Use/FeatureServer/0',
+    outFields: 'GISLINK,PARCELID,OWNER,OWNER2,ADDRESS,DEEDAC,COUNTY_NAME',
+    attribution: 'Tennessee Comptroller of the Treasury',
+    note: 'Tennessee public parcels cover the counties that publish on the Comptroller service. Parcel id, owner, acres, situs, and county appear where present.',
+  },
+  {
+    id: 'fl-springs',
+    state: 'FL',
+    kind: 'springs',
+    queryUrl: 'https://ags.dep.state.fl.us/arcgis/rest/services/OpenData/SPRINGS/MapServer/1',
+    outFields: 'SPRING_NAME,COUNTY,MAGNITUDE',
+    attribution: 'Florida Department of Environmental Protection',
+    note: 'Florida springs publish the spring name, county, and magnitude.',
+  },
+  {
+    id: 'la-ogwells',
+    state: 'LA',
+    kind: 'ogwells',
+    queryUrl: 'https://sonris-gis.dnr.la.gov/arcgis/rest/services/DNRSvc/OC/MapServer/0',
+    outFields: 'API_NUM,WELL_NAME,WELL_SERIAL_NUM,PARISH_NAME,WELL_STATUS_CODE',
+    attribution: 'Louisiana Department of Energy and Natural Resources',
+    note: 'Louisiana SONRIS oil and gas wells publish the API number, well name, parish, and status.',
+    jsonp: true,
+  },
+  {
+    id: 'ar-ogwells',
+    state: 'AR',
+    kind: 'ogwells',
+    queryUrl: 'https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Utilities/FeatureServer/5',
+    outFields: 'wellid,operatorname,wellname,countyname,wellstatus,welltype',
+    attribution: 'Arkansas Oil and Gas Commission',
+    note: 'Arkansas oil and gas wells publish the well id, operator, well name, county, status, and type.',
+  },
+  {
+    id: 'ky-ogwells',
+    state: 'KY',
+    kind: 'ogwells',
+    queryUrl: 'https://kgs.uky.edu/arcgis/rest/services/KYOilGas/KYOilGasWells_static_WGS84/MapServer/0',
+    outFields: 'record_number,operator,farm_name,permit,total_depth',
+    attribution: 'Kentucky Geological Survey',
+    note: 'Kentucky oil and gas wells publish the record number, operator, farm name, permit, and total depth.',
+  },
+  {
+    id: 'al-ogwells',
+    state: 'AL',
+    kind: 'ogwells',
+    queryUrl: 'https://gis.ogb.state.al.us/arcgis/rest/services/OGB/OGBOnlineMap/MapServer/0',
+    outFields: 'API,WellName,Operator,CountyName,WellStatus,WellType',
+    attribution: 'Alabama State Oil and Gas Board',
+    note: 'Alabama oil and gas wells publish the API number, well name, operator, county, status, and type.',
+  },
+  {
+    id: 'ms-ogwells',
+    state: 'MS',
+    kind: 'ogwells',
+    queryUrl: 'https://gis.mississippi.edu/server/rest/services/UtilityTelecom/MS_Oil_n_Gas_Board_Wells_July_2025/MapServer/0',
+    outFields: 'API,DispName,type,status',
+    attribution: 'Mississippi State Oil and Gas Board',
+    note: 'Mississippi oil and gas wells publish the API number, well name, type, and status.',
+    omitRecordCount: true,
+    timeoutMs: 25000,
+  },
 ]
 
 export const PADUS_QUERY_URL = 'https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/Fee_Managers_PADUS/FeatureServer/0'
@@ -587,6 +675,42 @@ export function liveViewUrl(
   return `${source.queryUrl}/query?${envelopeParams(west, south, east, north, source.outFields, Boolean(source.omitRecordCount)).toString()}`
 }
 
+export function liveJsonpUrl(url: string, callback: string): string {
+  const join = url.includes('?') ? '&' : '?'
+  return `${url}${join}callback=${encodeURIComponent(callback)}`
+}
+
+export async function loadLiveJson(url: string, timeoutMs: number, jsonp = false): Promise<unknown> {
+  if (!jsonp) {
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
+    if (!res.ok) throw new Error(`Live service HTTP ${res.status}`)
+    return res.json()
+  }
+  return new Promise((resolve, reject) => {
+    const callback = `olrJsonp${Date.now()}${Math.floor(Math.random() * 1e6)}`
+    const script = document.createElement('script')
+    const timer = window.setTimeout(() => {
+      cleanup()
+      reject(new Error('Live JSONP timeout'))
+    }, timeoutMs)
+    const cleanup = () => {
+      window.clearTimeout(timer)
+      script.remove()
+      delete (window as unknown as Record<string, unknown>)[callback]
+    }
+    ;(window as unknown as Record<string, unknown>)[callback] = (payload: unknown) => {
+      cleanup()
+      resolve(payload)
+    }
+    script.onerror = () => {
+      cleanup()
+      reject(new Error('Live JSONP failed'))
+    }
+    script.src = liveJsonpUrl(url, callback)
+    document.head.appendChild(script)
+  })
+}
+
 export function padusViewUrl(
   west: number,
   south: number,
@@ -735,6 +859,21 @@ export function parseLiveParcel(state: string, raw: Record<string, unknown> | nu
     record.pid = text(attrs.PARCEL_APN) || text(attrs.TAXAPN)
     record.county = text(attrs.COUNTYNAME)
     record.situs = text(attrs.SITE_ADDR)
+  } else if (state === 'FL') {
+    record.pid = text(attrs.PARCEL_ID)
+    record.owner = text(attrs.OWN_NAME)
+    record.county = text(attrs.CO_NO)
+    record.situs = [text(attrs.PHY_ADDR1), text(attrs.PHY_CITY)].filter(Boolean).join(', ')
+  } else if (state === 'AR') {
+    record.pid = text(attrs.parcelid)
+    record.owner = text(attrs.ownername)
+    record.situs = text(attrs.adrlabel)
+  } else if (state === 'TN') {
+    record.pid = text(attrs.PARCELID) || text(attrs.GISLINK)
+    record.owner = joinOwner(attrs.OWNER, attrs.OWNER2)
+    record.acres = acres(attrs.DEEDAC)
+    record.situs = text(attrs.ADDRESS)
+    record.county = text(attrs.COUNTY_NAME)
   } else {
     return null
   }
@@ -962,6 +1101,40 @@ export function livePointsToGeoJSON(source: LiveSource, payload: unknown): { typ
       props.dep = text(attrs.TOTAL_DEPTH)
       const href = text(attrs.DataSummary)
       if (href.startsWith('https://')) props.doc = href
+    } else if (source.kind === 'springs') {
+      props.id = text(attrs.SPRING_NAME)
+      props.name = text(attrs.SPRING_NAME)
+      props.cty = text(attrs.COUNTY)
+      props.st = text(attrs.MAGNITUDE)
+    } else if (source.id === 'la-ogwells') {
+      props.id = text(attrs.API_NUM) || text(attrs.WELL_SERIAL_NUM)
+      props.name = text(attrs.WELL_NAME)
+      props.cty = text(attrs.PARISH_NAME)
+      props.st = text(attrs.WELL_STATUS_CODE)
+    } else if (source.id === 'ar-ogwells') {
+      props.id = text(attrs.wellid)
+      props.o = text(attrs.operatorname)
+      props.name = text(attrs.wellname)
+      props.cty = text(attrs.countyname)
+      props.st = text(attrs.wellstatus)
+      props.use = text(attrs.welltype)
+    } else if (source.id === 'ky-ogwells') {
+      props.id = text(attrs.permit) || text(attrs.record_number)
+      props.o = text(attrs.operator)
+      props.name = text(attrs.farm_name)
+      props.dep = text(attrs.total_depth)
+    } else if (source.id === 'al-ogwells') {
+      props.id = text(attrs.API)
+      props.o = text(attrs.Operator)
+      props.name = text(attrs.WellName)
+      props.cty = text(attrs.CountyName)
+      props.st = text(attrs.WellStatus)
+      props.use = text(attrs.WellType)
+    } else if (source.id === 'ms-ogwells') {
+      props.id = text(attrs.API)
+      props.name = text(attrs.DispName)
+      props.st = text(attrs.status)
+      props.use = text(attrs.type)
     }
     if (!props.id && !props.wr && !props.o && !props.name && !props.api) continue
     features.push({
@@ -1000,8 +1173,8 @@ function layerCoversState(layer: LiveCoverageLayer, state: string): boolean {
 
 function isParcelOrWaterFeed(layer: LiveCoverageLayer): boolean {
   const source = layer.sourceLayer || ''
-  if (source === 'parcels' || source === 'wells' || source === 'pods' || source === 'pou') return true
-  return /-(parcels|wells|pods|pou)$/.test(layer.id)
+  if (source === 'parcels' || source === 'wells' || source === 'pods' || source === 'pou' || source === 'ogwells' || source === 'springs') return true
+  return /-(parcels|wells|pods|pou|ogwells|springs)$/.test(layer.id)
 }
 
 export function stateHasParcelOrWaterFeed(state: string, layers: readonly LiveCoverageLayer[]): boolean {
@@ -1015,5 +1188,5 @@ export function stateFeedNote(state: string, layers: readonly LiveCoverageLayer[
 
 export function isLiveViewportDataset(dataset: string | null | undefined): boolean {
   return dataset === 'parcels' || dataset === 'wells' || dataset === 'pods' || dataset === 'padus'
-    || dataset === 'afo' || dataset === 'oilgas'
+    || dataset === 'afo' || dataset === 'oilgas' || dataset === 'ogwells' || dataset === 'springs'
 }

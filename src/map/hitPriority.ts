@@ -9,7 +9,7 @@ export const CANAL_HIT_PX = 8
 export function isPointLayer(layerId: string | null | undefined): boolean {
   if (!layerId) return false
   const base = layerId.split('--')[0]
-  return base.endsWith('-pods') || base.endsWith('-wells') || base.endsWith('-afo') || base.endsWith('-feedlots') || base.endsWith('-oilgas')
+  return base.endsWith('-pods') || base.endsWith('-wells') || base.endsWith('-afo') || base.endsWith('-feedlots') || base.endsWith('-oilgas') || base.endsWith('-ogwells') || base.endsWith('-springs')
     || base === 'usgs-gauges' || base === 'snotel-stations' || base === 'id-fish' || base === 'water-disputes'
     || base === 'infra-substations' || base === 'infra-cell-towers' || base === 'infra-airports' || base === 'infra-fire-stations' || base === 'infra-hospitals'
     || base === 'pa-oil-gas' || base === 'ny-oil-gas'

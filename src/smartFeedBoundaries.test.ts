@@ -60,6 +60,7 @@ describe('smart feed published boundaries', () => {
     expect(boundarySourcesForStates(['MN']).map(source => source.path)).toEqual(['/data/mn-districts.geojson'])
     expect(boundarySourcesForStates(['ND']).map(source => source.path)).toEqual(['/data/nd-aquifers.geojson'])
     expect(boundarySourcesForStates(['SD'])).toEqual([])
+    expect(boundarySourcesForStates(['FL']).map(source => source.path)).toEqual(['/data/fl-districts.geojson'])
     const texas = BOUNDARY_SOURCES.find(item => item.state === 'TX' && item.unit === 'basin')
     if (!texas) throw new Error('Texas basin source missing')
     const basins = parseBoundaryChoices(load('public/data/tx-basins.geojson'), texas)
