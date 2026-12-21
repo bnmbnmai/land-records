@@ -129,6 +129,92 @@ export const LIVE_SOURCES: LiveSource[] = [
     note: 'Pennsylvania parcels on this map are the PASDA compiled layer. Coverage follows the counties that publish to that service. Owner names are not on this public layer.',
   },
   {
+    id: 'nj-parcels',
+    state: 'NJ',
+    kind: 'parcels',
+    queryUrl: 'https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0',
+    outFields: 'PAMS_PIN,COUNTY,MUN_NAME,PROP_LOC,CALC_ACRE,LAND_VAL,IMPRVT_VAL,NET_VALUE,PROP_CLASS',
+    attribution: 'New Jersey Office of GIS and the MOD-IV composite',
+    note: 'New Jersey MOD-IV parcels publish parcel id, county, municipality, situs, acres, and assessed values. Owner names are redacted on this public composite.',
+    timeoutMs: 25000,
+  },
+  {
+    id: 'md-parcels',
+    state: 'MD',
+    kind: 'parcels',
+    queryUrl: 'https://mdgeodata.md.gov/imap/rest/services/PlanningCadastre/MD_ParcelBoundaries/MapServer/0',
+    outFields: 'ACCTID,JURSCODE,ADDRESS,ACRES,POLYACRES,NFMLNDVL,NFMIMPVL,NFMTTLVL,ZONING,DESCLU,CITY',
+    attribution: 'Maryland iMAP and the Department of Planning',
+    note: 'Maryland parcel polygons publish account id, jurisdiction, situs, acres, zoning, and assessed values. Owner names are not on this polygon layer.',
+    timeoutMs: 25000,
+  },
+  {
+    id: 'de-parcels',
+    state: 'DE',
+    kind: 'parcels',
+    queryUrl: 'https://enterprise.firstmap.delaware.gov/arcgis/rest/services/PlanningCadastre/DE_StateParcels/FeatureServer/0',
+    outFields: 'PIN,ACRES,COUNTY',
+    attribution: 'Delaware FirstMap',
+    note: 'Delaware FirstMap parcels publish parcel id, acres, and county. Owner names are not on this public layer.',
+  },
+  {
+    id: 'wv-parcels',
+    state: 'WV',
+    kind: 'parcels',
+    queryUrl: 'https://services.wvgis.wvu.edu/arcgis/rest/services/Planning_Cadastre/WV_Parcels/MapServer/0',
+    outFields: 'GISPID,CleanParcelID,FullOwnerName,FullPhysicalAddress,CALC_ACRE,CountyID,COUNTY',
+    attribution: 'West Virginia GIS Technical Center',
+    note: 'West Virginia statewide parcels publish parcel id, owner, acres, situs, and county.',
+    timeoutMs: 25000,
+  },
+  {
+    id: 'vt-parcels',
+    state: 'VT',
+    kind: 'parcels',
+    queryUrl: 'https://services1.arcgis.com/BkFxaEFNwHqX3tAw/ArcGIS/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/1',
+    outFields: 'SPAN,PARCID,OWNER1,OWNER2,TOWN,LOCAPROP,ACRESGL,REAL_FLV',
+    attribution: 'Vermont Center for Geographic Information',
+    note: 'Vermont VCGI parcels publish SPAN, owner, town, situs, acres, and listed value.',
+  },
+  {
+    id: 'nh-parcels',
+    state: 'NH',
+    kind: 'parcels',
+    queryUrl: 'https://nhgeodata.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1',
+    outFields: 'pid,nh_gis_id,town,streetaddress',
+    attribution: 'NH GRANIT and the University of New Hampshire',
+    note: 'New Hampshire GRANIT parcels publish parcel id, town, and situs. Owner names are not on this public mosaic.',
+  },
+  {
+    id: 'me-parcels',
+    state: 'ME',
+    kind: 'parcels',
+    queryUrl: 'https://services1.arcgis.com/RbMX0mRVOFNTdLzd/arcgis/rest/services/Maine_Parcels_Organized_Towns/FeatureServer/10',
+    outFields: 'STATE_ID,MAP_BK_LOT,TOWN,COUNTY,PROP_LOC',
+    attribution: 'Maine GeoLibrary',
+    note: 'Maine parcels cover organized towns. Parcel id, town, county, and situs appear where the town publishes them. Owner names are not on this polygon layer.',
+  },
+  {
+    id: 'ma-parcels',
+    state: 'MA',
+    kind: 'parcels',
+    queryUrl: 'https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0',
+    outFields: 'MAP_PAR_ID,LOC_ID,OWNER1,SITE_ADDR,CITY,LOT_SIZE,LAND_VAL,BLDG_VAL,TOTAL_VAL,USE_CODE,ZONING',
+    attribution: 'MassGIS',
+    note: 'Massachusetts property tax parcels publish parcel id, owner, situs, town, lot size, and assessed values.',
+    timeoutMs: 25000,
+  },
+  {
+    id: 'ct-parcels',
+    state: 'CT',
+    kind: 'parcels',
+    queryUrl: 'https://services3.arcgis.com/3FL1kr7L4LvwA2Kb/arcgis/rest/services/Connecticut_CAMA_and_Parcel_Layer/FeatureServer/0',
+    outFields: 'Parcel_ID,Town_Name,Owner,Co_Owner,Location,Location_1,Land_Acres,Assessed_Total,Assessed_Land,Assessed_Building',
+    attribution: 'Connecticut Office of Policy and Management and CTECO',
+    note: 'Connecticut CAMA parcels publish parcel id, owner, town, situs, acres, and assessed values.',
+    timeoutMs: 25000,
+  },
+  {
     id: 'ne-wells',
     state: 'NE',
     kind: 'wells',
@@ -481,6 +567,52 @@ export function parseLiveParcel(state: string, raw: Record<string, unknown> | nu
   } else if (state === 'PA') {
     record.pid = text(attrs.PIN)
     record.county = text(attrs.Source)
+  } else if (state === 'NJ') {
+    record.pid = text(attrs.PAMS_PIN)
+    record.acres = acres(attrs.CALC_ACRE)
+    record.county = text(attrs.COUNTY) || text(attrs.MUN_NAME)
+    record.situs = text(attrs.PROP_LOC)
+  } else if (state === 'MD') {
+    record.pid = text(attrs.ACCTID)
+    record.acres = acres(attrs.POLYACRES) || acres(attrs.ACRES)
+    record.county = text(attrs.JURSCODE)
+    record.situs = text(attrs.ADDRESS)
+  } else if (state === 'DE') {
+    record.pid = text(attrs.PIN)
+    record.acres = acres(attrs.ACRES)
+    record.county = text(attrs.COUNTY)
+  } else if (state === 'WV') {
+    record.pid = text(attrs.GISPID) || text(attrs.CleanParcelID)
+    record.owner = text(attrs.FullOwnerName)
+    record.acres = acres(attrs.CALC_ACRE)
+    record.county = text(attrs.COUNTY) || text(attrs.CountyID)
+    record.situs = text(attrs.FullPhysicalAddress)
+  } else if (state === 'VT') {
+    record.pid = text(attrs.SPAN) || text(attrs.PARCID)
+    record.owner = joinOwner(attrs.OWNER1, attrs.OWNER2)
+    record.acres = acres(attrs.ACRESGL)
+    record.county = text(attrs.TOWN)
+    record.situs = text(attrs.LOCAPROP)
+  } else if (state === 'NH') {
+    record.pid = text(attrs.pid) || text(attrs.nh_gis_id)
+    record.county = text(attrs.town)
+    record.situs = text(attrs.streetaddress)
+  } else if (state === 'ME') {
+    record.pid = text(attrs.STATE_ID) || text(attrs.MAP_BK_LOT)
+    record.county = text(attrs.COUNTY) || text(attrs.TOWN)
+    record.situs = text(attrs.PROP_LOC)
+  } else if (state === 'MA') {
+    record.pid = text(attrs.MAP_PAR_ID) || text(attrs.LOC_ID)
+    record.owner = text(attrs.OWNER1)
+    record.acres = acres(attrs.LOT_SIZE)
+    record.county = text(attrs.CITY)
+    record.situs = text(attrs.SITE_ADDR)
+  } else if (state === 'CT') {
+    record.pid = text(attrs.Parcel_ID)
+    record.owner = joinOwner(attrs.Owner, attrs.Co_Owner)
+    record.acres = acres(attrs.Land_Acres)
+    record.county = text(attrs.Town_Name)
+    record.situs = text(attrs.Location_1) || text(attrs.Location)
   } else if (state === 'NV') {
     record.pid = text(attrs.APN)
     record.owner = text(attrs.OwnerName)

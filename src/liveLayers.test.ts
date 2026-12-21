@@ -36,7 +36,10 @@ describe('live state feeds', () => {
     expect(liveSourcesForStates(['CA']).map(source => source.id)).toEqual(['ca-parcels'])
     expect(liveSourcesForStates(['SD']).map(source => source.id).sort()).toEqual(['sd-pods', 'sd-wells'])
     expect(liveSourcesForStates(['ID', 'CO'])).toEqual([])
-    expect(liveSourcesForStates(['MI', 'FL'])).toEqual([])
+    expect(liveSourcesForStates(['MI', 'FL', 'RI'])).toEqual([])
+    expect(liveSourcesForStates(['NJ']).map(source => source.id)).toEqual(['nj-parcels'])
+    expect(liveSourcesForStates(['MA']).map(source => source.id)).toEqual(['ma-parcels'])
+    expect(liveParcelSource('CT')?.queryUrl).toContain('Connecticut_CAMA_and_Parcel_Layer')
     expect(liveParcelSource('WI')?.queryUrl).toContain('Wisconsin_Statewide_Parcels')
     expect(liveViewUrl(liveParcelSource('WI')!, -89.42, 43.06, -89.38, 43.09)).toContain('resultRecordCount=800')
     expect(liveViewUrl(LIVE_SOURCES.find(source => source.id === 'oh-parcels')!, -83.01, 39.95, -82.99, 39.97)).not.toContain('resultRecordCount')
@@ -67,6 +70,20 @@ describe('live state feeds', () => {
     expect(parseLiveParcel('CA', { PARCEL_APN: '00101510050000', COUNTYNAME: 'SACRAMENTO', SITE_ADDR: '1 Main' })).toMatchObject({
       pid: '00101510050000',
       county: 'SACRAMENTO',
+    })
+    expect(parseLiveParcel('MA', { MAP_PAR_ID: '39-00000073', OWNER1: 'Example Owner', SITE_ADDR: '10 NOLIN ST', CITY: 'NATICK', LOT_SIZE: 0.43 })).toMatchObject({
+      pid: '39-00000073',
+      owner: 'Example Owner',
+      county: 'NATICK',
+    })
+    expect(parseLiveParcel('NJ', { PAMS_PIN: '2001_1205_6', COUNTY: 'UNION', PROP_LOC: '453 PLAINFIELD AVENUE', CALC_ACRE: 0.37, OWNER_NAME: '' })).toMatchObject({
+      pid: '2001_1205_6',
+      owner: '',
+      county: 'UNION',
+    })
+    expect(parseLiveParcel('WV', { GISPID: '01-01-0001-0001-0000', FullOwnerName: 'Example Owner', CALC_ACRE: 4.68, FullPhysicalAddress: 'MIDWAY RD' })).toMatchObject({
+      pid: '01-01-0001-0001-0000',
+      owner: 'Example Owner',
     })
   })
 
@@ -126,6 +143,10 @@ describe('live state feeds', () => {
     expect(stateHasParcelOrWaterFeed('NV', registry.layers)).toBe(true)
     expect(stateFeedNote('MI', registry.layers)).toBe(STATE_FEED_COMING_SOON)
     expect(stateFeedNote('FL', registry.layers)).toBe(STATE_FEED_COMING_SOON)
+    expect(stateFeedNote('RI', registry.layers)).toBe(STATE_FEED_COMING_SOON)
+    expect(stateHasParcelOrWaterFeed('NJ', registry.layers)).toBe(true)
+    expect(stateHasParcelOrWaterFeed('MA', registry.layers)).toBe(true)
+    expect(stateHasParcelOrWaterFeed('CT', registry.layers)).toBe(true)
     expect(stateFeedNote('NE', registry.layers)).toBeNull()
   })
 

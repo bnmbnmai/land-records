@@ -131,9 +131,9 @@ export function taxLotSource(state: string): TaxLotSource {
   if (SOURCES[state]) return SOURCES[state]
   const live = liveParcelSource(state)
   if (live) {
-    const coverage: TaxLotCoverage = live.state === 'VA' || live.state === 'PA' || live.state === 'IN' || live.state === 'OH'
+    const coverage: TaxLotCoverage = live.state === 'VA' || live.state === 'PA' || live.state === 'IN' || live.state === 'OH' || live.state === 'DE' || live.state === 'NH'
       ? 'geometry'
-      : live.state === 'MN' || live.state === 'NY'
+      : live.state === 'MN' || live.state === 'NY' || live.state === 'ME'
         ? 'county-gated'
         : 'attributes'
     return {
@@ -334,6 +334,27 @@ export function parseTaxLot(state: string, raw: Record<string, unknown> | null |
       record.assessedValue = money(attrs.parval)
     } else if (state === 'NY') {
       record.assessedValue = money(attrs.TOTAL_AV)
+    } else if (state === 'NJ') {
+      record.landValue = money(attrs.LAND_VAL)
+      record.improvementValue = money(attrs.IMPRVT_VAL)
+      record.assessedValue = money(attrs.NET_VALUE)
+      record.taxClass = text(attrs.PROP_CLASS)
+    } else if (state === 'MD') {
+      record.landValue = money(attrs.NFMLNDVL)
+      record.improvementValue = money(attrs.NFMIMPVL)
+      record.assessedValue = money(attrs.NFMTTLVL)
+      record.taxClass = text(attrs.ZONING) || text(attrs.DESCLU)
+    } else if (state === 'MA') {
+      record.landValue = money(attrs.LAND_VAL)
+      record.improvementValue = money(attrs.BLDG_VAL)
+      record.assessedValue = money(attrs.TOTAL_VAL)
+      record.taxClass = text(attrs.USE_CODE) || text(attrs.ZONING)
+    } else if (state === 'VT') {
+      record.assessedValue = money(attrs.REAL_FLV)
+    } else if (state === 'CT') {
+      record.landValue = money(attrs.Assessed_Land)
+      record.improvementValue = money(attrs.Assessed_Building)
+      record.assessedValue = money(attrs.Assessed_Total)
     }
   }
   if (!record.pid && !record.owner && !record.acres && !record.assessedValue && !record.situs) return null

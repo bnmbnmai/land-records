@@ -202,6 +202,13 @@ import {
   isInfraViewportDataset,
 } from './infraLayers'
 import {
+  isNortheastLayer,
+  isNortheastViewportDataset,
+  northeastDetailRows,
+  northeastFeatures,
+  northeastQueryUrl,
+} from './northeastLayers'
+import {
   ZONING_LAYER_ID,
   ZONING_NO_DISTRICT,
   feedAtPoint,
@@ -1584,7 +1591,7 @@ function appendGroupLayers(body: HTMLElement, groupId: string) {
         syncGroupCounts()
         syncOverlayOpacity(layer.id)
         syncPresetButtons()
-        if (layer.service?.dataset === 'plss' || layer.service?.dataset === 'canals' || layer.service?.dataset === 'hunt' || layer.service?.dataset === 'access' || layer.service?.dataset === 'gauges' || layer.service?.dataset === 'taxlots' || isLiveViewportDataset(layer.service?.dataset) || isFieldViewportDataset(layer.service?.dataset) || isWildlifeAccessDataset(layer.service?.dataset) || isInfraViewportDataset(layer.service?.dataset) || layer.service?.dataset === 'zoning') {
+        if (layer.service?.dataset === 'plss' || layer.service?.dataset === 'canals' || layer.service?.dataset === 'hunt' || layer.service?.dataset === 'access' || layer.service?.dataset === 'gauges' || layer.service?.dataset === 'taxlots' || isLiveViewportDataset(layer.service?.dataset) || isFieldViewportDataset(layer.service?.dataset) || isWildlifeAccessDataset(layer.service?.dataset) || isInfraViewportDataset(layer.service?.dataset) || isNortheastViewportDataset(layer.service?.dataset) || layer.service?.dataset === 'zoning') {
           void refreshViewportLayers()
         }
         syncBasinPicker()
@@ -3338,6 +3345,32 @@ function fieldLayerOn(layerId: string): boolean {
   return !!input?.checked
 }
 
+async function refreshNortheast(layer: RegistryLayer, signal: AbortSignal) {
+  const source = map?.getSource(`src-${layer.id}`) as maplibregl.GeoJSONSource | undefined
+  const bounds = currentViewBounds()
+  if (!source || !bounds || !map) return
+  if (!fieldLayerOn(layer.id) || map.getZoom() < persistedMinZoom(layer) || !layerInViewport(layer.state)) {
+    source.setData(emptyCollection())
+    return
+  }
+  const dataset = layer.service?.dataset || ''
+  const url = northeastQueryUrl(dataset, { west: bounds.west, south: bounds.south, east: bounds.east, north: bounds.north })
+  if (!url) {
+    source.setData(emptyCollection())
+    return
+  }
+  try {
+    const res = await fetch(url, { signal })
+    if (!res.ok || signal.aborted) return
+    source.setData({
+      type: 'FeatureCollection',
+      features: northeastFeatures(dataset, await res.json()),
+    } as unknown as GeoJSON.FeatureCollection)
+  } catch {
+    /* keep the last view */
+  }
+}
+
 async function refreshInfraOrZoning(layer: RegistryLayer, signal: AbortSignal) {
   const source = map?.getSource(`src-${layer.id}`) as maplibregl.GeoJSONSource | undefined
   const bounds = currentViewBounds()
@@ -3566,6 +3599,14 @@ async function refreshViewportLayers() {
       viewportToken.set(layer.id, token)
       const signal = nextViewportSignal(layer.id, 12000)
       await refreshInfraOrZoning(layer, signal)
+      if (viewportToken.get(layer.id) !== token) continue
+      continue
+    }
+    if (isNortheastViewportDataset(layer.service.dataset)) {
+      const token = (viewportToken.get(layer.id) || 0) + 1
+      viewportToken.set(layer.id, token)
+      const signal = nextViewportSignal(layer.id, 20000)
+      await refreshNortheast(layer, signal)
       if (viewportToken.get(layer.id) !== token) continue
       continue
     }
@@ -5950,6 +5991,7 @@ function openDetails(
   if (layer.id === GAUGE_LAYER_ID) appendGaugeDetails(host, props, detailToken)
   else if (isFieldOverlayLayer(layer.id)) appendFieldDetails(host, layer.id, props, detailToken)
   else if (isInfraLayer(layer.id)) appendRecordRows(host, infraDetailRows(layer.id, props))
+  else if (isNortheastLayer(layer.id) && (layer.id === 'pa-oil-gas' || layer.id === 'ny-oil-gas')) appendRecordRows(host, northeastDetailRows(layer.id, props))
   else if (isZoningLayer(layer.id)) appendRecordRows(host, zoningDetailRows(props))
   else if (layer.id !== CURTAILMENT_LAYER_ID) {
     for (const key of order) {
