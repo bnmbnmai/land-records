@@ -128,7 +128,7 @@ Verified against `public/data/layers.json`, `public/data/states.json`, and the t
 | Washington | 62 WRIA outlines ready. POD, POU, and well tiles not ready. | Registered, not ready | Statewide; owner names omitted | Not ready | GMU, private lands access, WDFW and DNR lands |
 | Wyoming | Wells and spring permits. No statewide POD or POU service. | Ready | Statewide | Ready | Elk areas, walk-in hunting and fishing, HMA, public access |
 
-Disputes are published for Idaho, Montana, and Nevada. Curtailment and call records cover the original western states. Stream gauges, PLSS, terrain, field overlays, infrastructure and utilities, flood zones, soils, and NHD streams are national services requested for the current view. Zoning draws Oregon statewide districts plus City of Twin Falls and City of Bozeman feeds; other counties show a portal link. Texas, Nebraska, and Oklahoma publish live well points. Kansas publishes live WIMAS points of diversion.
+Disputes are published for Idaho, Montana, and Nevada. Curtailment and call records cover the original western states. Stream gauges, PLSS, terrain, field overlays, infrastructure and utilities, flood zones, soils, and NHD streams are national services requested for the current view. Zoning draws Oregon statewide districts plus City of Twin Falls and City of Bozeman feeds; other counties show a portal link. Texas, Nebraska, and Oklahoma publish live well points. Kansas publishes live WIMAS points of diversion. Texas, Oklahoma, Kansas, North Dakota, and South Dakota publish live oil and gas well points.
 
 ## Local development
 

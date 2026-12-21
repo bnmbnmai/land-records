@@ -219,7 +219,7 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
   if (group === 'infra') return infraSpotLabel(layerId, props, title)
   if (group === 'zoning') return zoningSpotLabel(props)
   if (group === 'oil' || isNortheastLayer(layerId)) return northeastSpotLabel(props, title)
-  if (/-(basins|districts|aquifers|areas|pinelands|highlands)$/.test(layerId)) {
+  if (/-(basins|districts|aquifers|areas|pinelands|highlands)$/.test(layerId) || layerId === 'tx-edwards' || layerId === 'ne-ogallala') {
     const name = text(props.name)
     const code = text(props.b)
     return {
@@ -228,10 +228,11 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
     }
   }
   if (/-(afo|feedlots|oilgas)$/.test(layerId)) {
+    const api = text(props.api)
     const name = text(props.name || props.o || props.id)
     return {
-      label: name || title,
-      detail: [text(props.id), text(props.st), text(props.cty), text(props.use), text(props.au) ? `${text(props.au)} animal units` : ''].filter(Boolean).join(' · '),
+      label: api ? 'API ' + api : name || title,
+      detail: [api ? text(props.name) : text(props.id), text(props.op || props.o), text(props.lease), text(props.st), text(props.cty), text(props.use), text(props.au) ? text(props.au) + ' animal units' : ''].filter(Boolean).join(' · '),
     }
   }
   const right = text(props.wr || props.wrs || props.sid || props.id)

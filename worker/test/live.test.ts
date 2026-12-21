@@ -44,6 +44,15 @@ describe('live state services', () => {
     expect(isLiveQueryable(findLayer('mn-feedlots')!)).toBe(true)
     expect(isLiveQueryable(findLayer('oh-oilgas')!)).toBe(true)
     expect(isLiveQueryable(findLayer('ia-hunt')!)).toBe(false)
+    expect(isLiveQueryable(findLayer('tx-oilgas')!)).toBe(true)
+    expect(normalizeLiveProperties('ks-oilgas', {
+      API_NUMBER: '15-007-21448',
+      WELL_NAME: '1',
+      LEASE_NAME: 'Rucker',
+      OPERATOR_NAME: 'Example Operator',
+      STATUS2: 'Oil',
+      COUNTY: 'Barber',
+    })).toMatchObject({ api: '15-007-21448', op: 'Example Operator', cty: 'Barber' })
     expect(isLiveQueryable(findLayer('us-public-land')!)).toBe(false)
     expect(normalizeLiveProperties('ia-afo', {
       progid: 'AFO-1',
