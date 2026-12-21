@@ -41,6 +41,7 @@ export const BOUNDARY_SOURCES: readonly BoundarySource[] = [
   { state: 'NE', unit: 'district', label: 'District', path: '/data/ne-districts.geojson' },
   { state: 'NJ', unit: 'area', label: 'Pinelands', path: '/data/nj-pinelands.geojson' },
   { state: 'NJ', unit: 'district', label: 'Highlands', path: '/data/nj-highlands.geojson' },
+  { state: 'MN', unit: 'district', label: 'District', path: '/data/mn-districts.geojson' },
 ]
 
 export function boundarySourcesForStates(states: readonly string[]): BoundarySource[] {

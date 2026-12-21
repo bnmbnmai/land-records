@@ -227,6 +227,13 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
       detail: code ? `Area ${code}` : '',
     }
   }
+  if (/-(afo|feedlots|oilgas)$/.test(layerId)) {
+    const name = text(props.name || props.o || props.id)
+    return {
+      label: name || title,
+      detail: [text(props.id), text(props.st), text(props.cty), text(props.use), text(props.au) ? `${text(props.au)} animal units` : ''].filter(Boolean).join(' · '),
+    }
+  }
   const right = text(props.wr || props.wrs || props.sid || props.id)
   const source = text(props.src)
   const owner = text(props.o)

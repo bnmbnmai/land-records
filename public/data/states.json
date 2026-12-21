@@ -23,7 +23,9 @@
     "gpm": "Pumping rate (gallons per minute)",
     "cty": "County",
     "pid": "Parcel ID",
-    "name": "Name"
+    "name": "Name",
+    "au": "Animal units",
+    "note": "Note"
   },
   "states": [
     {

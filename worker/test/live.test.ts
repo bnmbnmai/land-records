@@ -13,6 +13,12 @@ describe('live state services', () => {
 
     const pierre = selectLayersForPoint({ lon: -100.35, lat: 44.37, layers: ['sd-pods', 'sd-wells'] })
     expect(pierre.queried.map(layer => layer.id).sort()).toEqual(['sd-pods', 'sd-wells'])
+
+    const desMoines = selectLayersForPoint({ lon: -93.62, lat: 41.59, layers: ['ia-wells', 'ia-afo', 'mn-districts'] })
+    expect(desMoines.queried.map(layer => layer.id).sort()).toEqual(['ia-afo', 'ia-wells'])
+
+    const canton = selectLayersForPoint({ lon: -81.38, lat: 40.8, layers: ['oh-oilgas', 'oh-parcels'] })
+    expect(canton.queried.map(layer => layer.id).sort()).toEqual(['oh-oilgas', 'oh-parcels'])
   })
 
   it('normalizes live attributes and drops mailing fields', () => {
@@ -34,7 +40,19 @@ describe('live state services', () => {
       cfs: 1.28,
     })).toMatchObject({ wr: '135-3', o: 'CITY OF PIERRE', src: 'GROUNDWATER', pd: '1955-11-22' })
     expect(isLiveQueryable(findLayer('sd-pods')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('ia-wells')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('mn-feedlots')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('oh-oilgas')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('ia-hunt')!)).toBe(false)
     expect(isLiveQueryable(findLayer('us-public-land')!)).toBe(false)
+    expect(normalizeLiveProperties('ia-afo', {
+      progid: 'AFO-1',
+      facName: 'Example Farm',
+      countyName: 'Story',
+      AnimalUnit: 800,
+      LocAddress: '1 Main',
+    })).toMatchObject({ id: 'AFO-1', name: 'Example Farm', au: '800' })
+    expect(JSON.stringify(normalizeLiveProperties('ia-afo', { progid: 'AFO-1', LocAddress: '1 Main' }))).not.toContain('1 Main')
   })
 
   it('queries a live service and keeps features inside the radius', async () => {

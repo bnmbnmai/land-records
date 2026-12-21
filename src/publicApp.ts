@@ -5965,7 +5965,7 @@ function openDetails(
   if (lidarAnchor && (layer.sourceLayer === 'parcels' || isLandSource(layer.sourceLayer))) {
     appendLidarLookup(host, lidarAnchor.lat, lidarAnchor.lon)
   }
-  const order = ['wr', 'n', 'wrs', 'id', 'o', 'pd', 'y', 'st', 'src', 'cfs', 'af', 'dv', 'u', 'use', 'ac', 'dep', 'swl', 'gpm', 'cty', 'd', 'b', 'div', 'name']
+  const order = ['wr', 'n', 'wrs', 'id', 'o', 'pd', 'y', 'st', 'src', 'cfs', 'af', 'dv', 'u', 'use', 'ac', 'dep', 'swl', 'gpm', 'cty', 'd', 'b', 'div', 'name', 'au', 'note']
   const shown = new Set<string>()
   const addField = (key: string, value: unknown) => {
     if (layer.id === GAUGE_LAYER_ID || isLandSource(layer.sourceLayer) || isAccessSource(layer.sourceLayer) || isWildlifeAccessSource(layer.sourceLayer) || shown.has(key)) return
@@ -6058,7 +6058,8 @@ function openDetails(
     link.href = href
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
-    link.textContent = layer.sourceLayer === 'access' || layer.sourceLayer === 'manager' ? 'Rules' : 'Official record'
+    const featureRules = isAccessSource(layer.sourceLayer) && safeHttpsUrl(props.href) && safeHttpsUrl(props.href) !== href
+    link.textContent = !featureRules && (layer.sourceLayer === 'access' || layer.sourceLayer === 'manager') ? 'Rules' : 'Official record'
     if (link.textContent === 'Rules') noteControl(link, 'Rules for entering this area.')
     host.append(link)
   }
@@ -8865,12 +8866,12 @@ async function main() {
   void loadImageryYears()
   const deepState = parseStateQuery(location.search)
   const deep = deepState ? stateById(catalog, deepState) : undefined
-  if (deep && !parseShare(location.hash).lat) flyToState(deep, 0)
-  await applyShare(parseShare(location.hash))
+  const incoming = parseShare(location.hash)
+  if (deep && !incoming.lat) flyToState(deep, 0)
+  await applyShare(incoming)
   await applyViewportScope(true)
-  const shared = parseShare(location.hash)
-  if (shared.layers) {
-    applySharedLayers(shared.layers)
+  if (incoming.layers) {
+    applySharedLayers(incoming.layers)
     syncLayerVisibility()
     syncGroupMasters()
   }
