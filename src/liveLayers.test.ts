@@ -8,6 +8,7 @@ import {
   STATE_FEED_COMING_SOON,
   liveParcelSource,
   liveSourcesForStates,
+  liveJsonpUrl,
   liveViewUrl,
   padusLiveStates,
   padusToGeoJSON,
@@ -36,10 +37,17 @@ describe('live state feeds', () => {
     expect(liveSourcesForStates(['CA']).map(source => source.id)).toEqual(['ca-parcels'])
     expect(liveSourcesForStates(['SD']).map(source => source.id).sort()).toEqual(['sd-pods', 'sd-wells'])
     expect(liveSourcesForStates(['ID', 'CO'])).toEqual([])
-    expect(liveSourcesForStates(['MI', 'FL'])).toEqual([])
+    expect(liveSourcesForStates(['MI'])).toEqual([])
+    expect(liveSourcesForStates(['FL']).map(source => source.id).sort()).toEqual(['fl-parcels', 'fl-springs'])
+    expect(liveSourcesForStates(['AR']).map(source => source.id).sort()).toEqual(['ar-ogwells', 'ar-parcels'])
+    expect(liveSourcesForStates(['LA']).map(source => source.id)).toEqual(['la-ogwells'])
     expect(liveParcelSource('WI')?.queryUrl).toContain('Wisconsin_Statewide_Parcels')
     expect(liveViewUrl(liveParcelSource('WI')!, -89.42, 43.06, -89.38, 43.09)).toContain('resultRecordCount=800')
     expect(liveViewUrl(LIVE_SOURCES.find(source => source.id === 'oh-parcels')!, -83.01, 39.95, -82.99, 39.97)).not.toContain('resultRecordCount')
+    expect(liveViewUrl(liveParcelSource('FL')!, -81.66, 30.32, -81.65, 30.33)).not.toContain('resultRecordCount')
+    expect(liveViewUrl(LIVE_SOURCES.find(source => source.id === 'ms-ogwells')!, -89.4, 31.5, -89.2, 31.7)).not.toContain('resultRecordCount')
+    expect(LIVE_SOURCES.find(source => source.id === 'la-ogwells')?.jsonp).toBe(true)
+    expect(liveJsonpUrl('https://sonris-gis.dnr.la.gov/arcgis/rest/services/DNRSvc/OC/MapServer/0/query?where=1%3D1', 'olrJsonp1')).toContain('callback=olrJsonp1')
   })
 
   it('reads Wisconsin and Nebraska parcel attributes and drops mailing fields', () => {
@@ -68,6 +76,24 @@ describe('live state feeds', () => {
       pid: '00101510050000',
       county: 'SACRAMENTO',
     })
+    expect(parseLiveParcel('FL', {
+      PARCEL_ID: '07702-000-000',
+      OWN_NAME: 'Example Owner',
+      PHY_ADDR1: '1 Main',
+      PHY_CITY: 'Gainesville',
+      CO_NO: 1,
+      OWN_ADDR1: 'PO Box 9',
+    })).toMatchObject({ pid: '07702-000-000', owner: 'Example Owner', situs: '1 Main, Gainesville', county: '1' })
+    expect(JSON.stringify(parseLiveParcel('FL', { PARCEL_ID: '1', OWN_ADDR1: 'PO Box 9' }))).not.toContain('PO Box')
+    expect(parseLiveParcel('AR', { parcelid: '33N-1', ownername: 'Example Owner', adrlabel: '1 Main' })).toMatchObject({
+      pid: '33N-1',
+      owner: 'Example Owner',
+    })
+    expect(parseLiveParcel('TN', { PARCELID: '057 001', OWNER: 'Example Owner', DEEDAC: 12, COUNTY_NAME: 'Madison' })).toMatchObject({
+      pid: '057 001',
+      county: 'Madison',
+      acres: '12',
+    })
   })
 
   it('normalizes Great Plains well and diversion attributes for the detail card', () => {
@@ -86,6 +112,21 @@ describe('live state feeds', () => {
         geometry: { x: -100.35, y: 44.37 },
       }],
     }).features[0]?.properties).toMatchObject({ wr: '135-3', o: 'CITY OF PIERRE', src: 'GROUNDWATER', pd: '1955-11-22' })
+
+    const flSprings = LIVE_SOURCES.find(source => source.id === 'fl-springs')!
+    expect(livePointsToGeoJSON(flSprings, {
+      features: [{
+        attributes: { SPRING_NAME: 'Example Spring', COUNTY: 'Alachua', MAGNITUDE: '2' },
+        geometry: { x: -82.3, y: 29.6 },
+      }],
+    }).features[0]?.properties).toMatchObject({ id: 'Example Spring', name: 'Example Spring', cty: 'Alachua', st: '2' })
+    const laWells = LIVE_SOURCES.find(source => source.id === 'la-ogwells')!
+    expect(livePointsToGeoJSON(laWells, {
+      features: [{
+        attributes: { API_NUM: '17017884600000', WELL_NAME: 'Example Well', PARISH_NAME: 'CADDO', WELL_STATUS_CODE: '09' },
+        geometry: { x: -93.7, y: 32.5 },
+      }],
+    }).features[0]?.properties).toMatchObject({ id: '17017884600000', name: 'Example Well', cty: 'CADDO' })
 
     const nePods = LIVE_SOURCES.find(source => source.id === 'ne-pods')!
     expect(livePointsToGeoJSON(nePods, {
@@ -125,7 +166,9 @@ describe('live state feeds', () => {
     expect(stateHasParcelOrWaterFeed('KS', registry.layers)).toBe(true)
     expect(stateHasParcelOrWaterFeed('NV', registry.layers)).toBe(true)
     expect(stateFeedNote('MI', registry.layers)).toBe(STATE_FEED_COMING_SOON)
-    expect(stateFeedNote('FL', registry.layers)).toBe(STATE_FEED_COMING_SOON)
+    expect(stateFeedNote('FL', registry.layers)).toBeNull()
+    expect(stateHasParcelOrWaterFeed('LA', registry.layers)).toBe(true)
+    expect(stateHasParcelOrWaterFeed('KY', registry.layers)).toBe(true)
     expect(stateFeedNote('NE', registry.layers)).toBeNull()
   })
 

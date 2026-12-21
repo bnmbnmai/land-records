@@ -193,6 +193,21 @@ describe('hunting units and public access', () => {
     expect(recordFromPayload('blm-access', {
       features: [{ attributes: { GEO_NAME: 'Red Canyon Trail', LEGAL_USE_TYPE: 'Road', ACS_RGHTS_TYPE: 'Public', PRPRTY_INTRST_TYPE: 'Access Easement' } }],
     })).toMatchObject({ name: 'Red Canyon Trail', program: 'Public access easement', note: 'Road' })
+    expect(recordFromPayload('fl-wma', {
+      features: [{ attributes: { NAME: 'Rock Springs Run Wildlife Management Area', TYPE: 'Wildlife Management Area', AREA_SQMI: 21.9, WEBSITE: 'http://myfwc.com/viewing/recreation/wmas/cooperative/rock-springs-run/' } }],
+    })).toMatchObject({
+      name: 'Rock Springs Run Wildlife Management Area',
+      href: 'https://myfwc.com/viewing/recreation/wmas/cooperative/rock-springs-run/',
+    })
+    expect(recordFromPayload('nc-gamelands', {
+      features: [{ attributes: { GML_HAB: 'Alligator River', SUM_ACRES: 24438.9, GameLandID: 2 } }],
+    })).toMatchObject({ name: 'Alligator River', unit: '2', acres: '24,439' })
+    expect(recordFromPayload('sc-lands', {
+      features: [{ attributes: { PropertyName: 'Closed tract', PublicAccess: 'Closed' } }],
+    })).toBeNull()
+    expect(recordFromPayload('va-wma', {
+      features: [{ attributes: { WMA_NAME: 'Amelia', ACRES: 2082, URL: 'https://www.dgif.virginia.gov/wma/amelia/' } }],
+    })).toMatchObject({ name: 'Amelia', href: 'https://www.dgif.virginia.gov/wma/amelia/' })
     expect(recordFromPayload('co-walkin', {
       features: [{ attributes: { COVER: 'Grass', CLOSEDATE: 'End of February', BigGame: 'Y', URL: 'https://cpw.state.co.us/hunting/walk-access-program' } }],
     })).toMatchObject({
@@ -380,6 +395,7 @@ describe('hunting units and public access', () => {
       'or-wildlife', 'nv-wma', 'co-walkin', 'wy-paa', 'wy-wif', 'mt-fas', 'id-fish', 'ut-wma', 'blm-access',
       'az-wma', 'az-trust', 'wa-access', 'wa-wla', 'wa-dnr', 'nm-trust', 'nm-access', 'ca-wildlife',
       'ca-reserve', 'ca-access',
+      'fl-wma', 'ga-wma', 'nc-gamelands', 'sc-lands', 'va-wma', 'tn-wma', 'ar-wma', 'al-wma', 'fl-conservation',
     ]
     for (const id of ids) {
       const layer = registry.layers.find(item => item.id === id)
@@ -396,13 +412,13 @@ describe('hunting units and public access', () => {
     }
     const hunting = registry.layers.filter(layer => layer.group === 'hunting')
     expect(hunting.map(layer => layer.id).sort()).toEqual([
-      'az-gmu', 'az-trust', 'az-wma', 'blm-access', 'blm-gtlf', 'blm-sma', 'ca-access', 'ca-deer', 'ca-reserve',
+      'al-wma', 'ar-wma', 'az-gmu', 'az-trust', 'az-wma', 'blm-access', 'blm-gtlf', 'blm-sma', 'ca-access', 'ca-deer', 'ca-reserve',
       'ca-wildlife', 'co-gmu', 'co-migration', 'co-sage-grouse', 'co-swa', 'co-trust', 'co-walkin', 'co-winter-elk', 'co-winter-moose',
-      'co-winter-mule-deer', 'co-winter-pronghorn', 'id-access', 'id-fish', 'id-gmu', 'id-migration', 'id-sage-grouse',
+      'co-winter-mule-deer', 'co-winter-pronghorn', 'fl-conservation', 'fl-wma', 'ga-wma', 'id-access', 'id-fish', 'id-gmu', 'id-migration', 'id-sage-grouse',
       'mt-block', 'mt-fas', 'mt-hunt', 'mt-sage-grouse', 'mt-winter-elk', 'mt-winter-moose',
-      'mt-winter-mule-deer', 'mt-winter-pronghorn', 'nifc-fires', 'nm-access', 'nm-gmu', 'nm-trust', 'nv-hunt', 'nv-wma',
-      'nwi-wetlands', 'or-access', 'or-wildlife', 'or-wmu', 'usfs-mvum', 'usfws-critical-habitat', 'ut-gmu', 'ut-sage-grouse', 'ut-winter-elk', 'ut-winter-moose',
-      'ut-winter-mule-deer', 'ut-winter-pronghorn', 'ut-wma', 'wa-access', 'wa-dnr', 'wa-gmu', 'wa-wla',
+      'mt-winter-mule-deer', 'mt-winter-pronghorn', 'nc-gamelands', 'nifc-fires', 'nm-access', 'nm-gmu', 'nm-trust', 'nv-hunt', 'nv-wma',
+      'nwi-wetlands', 'or-access', 'or-wildlife', 'or-wmu', 'sc-lands', 'tn-wma', 'usfs-mvum', 'usfws-critical-habitat', 'ut-gmu', 'ut-sage-grouse', 'ut-winter-elk', 'ut-winter-moose',
+      'ut-winter-mule-deer', 'ut-winter-pronghorn', 'ut-wma', 'va-wma', 'wa-access', 'wa-dnr', 'wa-gmu', 'wa-wla',
       'wy-elk', 'wy-hma', 'wy-migration', 'wy-paa', 'wy-walkin', 'wy-wif',
     ])
     const share = parseShare('')

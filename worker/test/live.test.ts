@@ -34,7 +34,22 @@ describe('live state services', () => {
       cfs: 1.28,
     })).toMatchObject({ wr: '135-3', o: 'CITY OF PIERRE', src: 'GROUNDWATER', pd: '1955-11-22' })
     expect(isLiveQueryable(findLayer('sd-pods')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('fl-parcels')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('la-ogwells')!)).toBe(true)
+    expect(isLiveQueryable(findLayer('fl-springs')!)).toBe(true)
     expect(isLiveQueryable(findLayer('us-public-land')!)).toBe(false)
+    expect(normalizeLiveProperties('fl-parcels', {
+      PARCEL_ID: '07702-000-000',
+      OWN_NAME: 'Example Owner',
+      OWN_ADDR1: 'PO Box 9',
+    })).toMatchObject({ pid: '07702-000-000', o: 'Example Owner' })
+    expect(JSON.stringify(normalizeLiveProperties('fl-parcels', { PARCEL_ID: '1', OWN_ADDR1: 'PO Box 9' }))).not.toContain('PO Box')
+    expect(normalizeLiveProperties('la-ogwells', {
+      API_NUM: '17017884600000',
+      WELL_NAME: 'Example Well',
+      PARISH_NAME: 'CADDO',
+      WELL_STATUS_CODE: '09',
+    })).toMatchObject({ id: '17017884600000', name: 'Example Well', cty: 'CADDO' })
   })
 
   it('queries a live service and keeps features inside the radius', async () => {

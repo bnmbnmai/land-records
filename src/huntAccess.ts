@@ -394,6 +394,88 @@ const SERVICES: ServiceDef[] = [
     program: 'Surface Management Agency',
     cap: '5',
   },
+  {
+    id: 'fl-wma',
+    kind: 'access',
+    query: 'https://gis.myfwc.com/mapping/rest/services/Open_Data/Wildlife_Management_Areas_Florida/MapServer/1/query',
+    outFields: 'NAME,TYPE,AREA_SQMI,WEBSITE',
+    agency: 'Florida Fish and Wildlife Conservation Commission',
+    program: 'Wildlife management area',
+    cap: '200',
+  },
+  {
+    id: 'ga-wma',
+    kind: 'access',
+    query: 'https://services6.arcgis.com/9QlSLDqa0P1cHLhu/arcgis/rest/services/WRD_WMA_Public/FeatureServer/14/query',
+    outFields: 'PropName,Acres,Owner,WRD_managed',
+    agency: 'Georgia Wildlife Resources Division',
+    program: 'Wildlife management area',
+    cap: '200',
+  },
+  {
+    id: 'nc-gamelands',
+    kind: 'access',
+    query: 'https://services1.arcgis.com/YfqBAUM5nWR3yhGP/arcgis/rest/services/gamelands_general/FeatureServer/21/query',
+    outFields: 'GML_HAB,SUM_ACRES,GameLandID',
+    agency: 'North Carolina Wildlife Resources Commission',
+    program: 'Game land',
+    cap: '200',
+  },
+  {
+    id: 'sc-lands',
+    kind: 'access',
+    query: 'https://services.arcgis.com/acgZYxoN5Oj8pDLa/arcgis/rest/services/DEV_-_SCDNR_Public_Lands_Viewer/FeatureServer/4/query',
+    outFields: 'PropertyName,PropertyUse,PublicAccess,GIS_PropertyAcres,prop_page_url',
+    where: "PublicAccess='Open'",
+    agency: 'South Carolina Department of Natural Resources',
+    program: 'Public land',
+    cap: '200',
+  },
+  {
+    id: 'va-wma',
+    kind: 'access',
+    query: 'https://services.dwr.virginia.gov/arcgis/rest/services/WMA_Editing/WMA_DWR_WMAs/MapServer/0/query',
+    outFields: 'WMA_NAME,ACRES,URL',
+    agency: 'Virginia Department of Wildlife Resources',
+    program: 'Wildlife management area',
+    cap: '200',
+  },
+  {
+    id: 'tn-wma',
+    kind: 'access',
+    query: 'https://services3.arcgis.com/PWXNAH2YKmZY7lBq/arcgis/rest/services/Hunting_Allowed/FeatureServer/0/query',
+    outFields: 'NAME,MANAGEMENT,ACRES,HUNT',
+    agency: 'Tennessee Wildlife Resources Agency',
+    program: 'Hunting land',
+    cap: '200',
+  },
+  {
+    id: 'ar-wma',
+    kind: 'access',
+    query: 'https://gisec2.agfc.com/arcgis/rest/services/GIS/WMAs/MapServer/0/query',
+    outFields: 'fname,flabel,wma',
+    agency: 'Arkansas Game and Fish Commission',
+    program: 'Wildlife management area',
+    cap: '200',
+  },
+  {
+    id: 'al-wma',
+    kind: 'access',
+    query: 'https://conservationgis.alabama.gov/adcnrweb/rest/services/WildlifeManagementAreas/MapServer/0/query',
+    outFields: 'Name,Acres,Link,MapYear',
+    agency: 'Alabama Department of Conservation and Natural Resources',
+    program: 'Wildlife management area',
+    cap: '200',
+  },
+  {
+    id: 'fl-conservation',
+    kind: 'access',
+    query: 'https://geoweb.sfwmd.gov/agsext2/rest/services/FloridaNaturalAreasInventory/FNAI_Conservation_Lands/FeatureServer/5/query',
+    outFields: 'MANAME,MATYPE,MANAGING_A,TOTALCRES,COUNTY',
+    agency: 'Florida Natural Areas Inventory',
+    program: 'Conservation land',
+    cap: '400',
+  },
 ]
 
 const MANAGER_LABEL: Record<string, string> = {
@@ -477,6 +559,15 @@ export function firstHttpsUrl(value: unknown): string {
   const match = String(value).match(/https:\/\/[^\s"'<>]+/i)
   if (!match) return ''
   return safeHttpsUrl(match[0].replace(/&amp;/g, '&').replace(/["']+$/, ''))
+}
+
+/** Agency pages sometimes publish http. Keep the same host and path on https. */
+export function publishedHttpsUrl(value: unknown): string {
+  const https = firstHttpsUrl(value)
+  if (https) return https
+  const raw = value == null ? '' : String(value).trim()
+  if (!raw.toLowerCase().startsWith('http://')) return ''
+  return safeHttpsUrl(`https://${raw.slice(7)}`)
 }
 
 function text(value: unknown): string {
@@ -931,6 +1022,114 @@ function recordFromAttributes(service: ServiceDef, attrs: Record<string, unknown
     if (!manager) return null
     const name = text(attrs.ADMIN_UNIT_NAME)
     return blank(service, { manager, name, label: manager })
+  }
+  if (service.id === 'fl-wma') {
+    const name = text(attrs.NAME)
+    if (!name) return null
+    const sqmi = Number(attrs.AREA_SQMI)
+    const acres = Number.isFinite(sqmi) && sqmi > 0 ? sqmi * 640 : ''
+    const kind = text(attrs.TYPE)
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(acres),
+      href: publishedHttpsUrl(attrs.WEBSITE),
+      note: kind,
+      noteLabel: kind ? 'Type' : '',
+    })
+  }
+  if (service.id === 'ga-wma') {
+    const name = text(attrs.PropName)
+    if (!name) return null
+    const owner = text(attrs.Owner)
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.Acres),
+      manager: owner,
+      note: owner,
+      noteLabel: owner ? 'Owner' : '',
+    })
+  }
+  if (service.id === 'nc-gamelands') {
+    const name = text(attrs.GML_HAB)
+    if (!name) return null
+    return blank(service, {
+      unit: text(attrs.GameLandID),
+      name,
+      label: name,
+      acres: acresLabel(attrs.SUM_ACRES),
+    })
+  }
+  if (service.id === 'sc-lands') {
+    if (text(attrs.PublicAccess) && text(attrs.PublicAccess) !== 'Open') return null
+    const name = text(attrs.PropertyName)
+    if (!name) return null
+    const use = text(attrs.PropertyUse)
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.GIS_PropertyAcres),
+      href: publishedHttpsUrl(attrs.prop_page_url),
+      note: use,
+      noteLabel: use ? 'Use' : '',
+    })
+  }
+  if (service.id === 'va-wma') {
+    const name = text(attrs.WMA_NAME)
+    if (!name) return null
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.ACRES),
+      href: publishedHttpsUrl(attrs.URL),
+    })
+  }
+  if (service.id === 'tn-wma') {
+    const name = text(attrs.NAME)
+    if (!name) return null
+    const manager = text(attrs.MANAGEMENT)
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.ACRES),
+      manager,
+      note: manager,
+      noteLabel: manager ? 'Manager' : '',
+    })
+  }
+  if (service.id === 'ar-wma') {
+    const name = text(attrs.fname) || text(attrs.wma) || text(attrs.flabel)
+    if (!name) return null
+    return blank(service, { name, label: name })
+  }
+  if (service.id === 'al-wma') {
+    const name = text(attrs.Name)
+    if (!name) return null
+    const year = text(attrs.MapYear)
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.Acres),
+      href: publishedHttpsUrl(attrs.Link),
+      note: year,
+      noteLabel: year ? 'Map year' : '',
+    })
+  }
+  if (service.id === 'fl-conservation') {
+    const name = text(attrs.MANAME)
+    if (!name) return null
+    const manager = text(attrs.MANAGING_A)
+    const county = text(attrs.COUNTY)
+    const note = [manager, county].filter(Boolean).join(', ')
+    return blank(service, {
+      name,
+      label: name,
+      acres: acresLabel(attrs.TOTALCRES),
+      manager,
+      note,
+      noteLabel: note ? 'Manager' : '',
+    })
   }
   return null
 }

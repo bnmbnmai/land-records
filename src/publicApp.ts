@@ -138,6 +138,7 @@ import {
   livePointsToGeoJSON,
   liveSourceById,
   liveViewUrl,
+  loadLiveJson,
   padusLiveStates,
   padusToGeoJSON,
   padusViewUrl,
@@ -3728,9 +3729,8 @@ async function refreshViewportLayers() {
           source.setData(emptyCollection())
           continue
         }
-        const res = await fetch(liveViewUrl(sourceDef, west, south, east, north), { signal: AbortSignal.timeout(timeout) })
-        if (!res.ok || viewportToken.get(layer.id) !== token) continue
-        const payload = await res.json()
+        const payload = await loadLiveJson(liveViewUrl(sourceDef, west, south, east, north), timeout, Boolean(sourceDef.jsonp))
+        if (viewportToken.get(layer.id) !== token) continue
         const collection = sourceDef.kind === 'parcels'
           ? liveParcelsToGeoJSON(sourceDef.state, payload)
           : livePointsToGeoJSON(sourceDef, payload)

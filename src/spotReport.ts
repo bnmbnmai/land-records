@@ -222,6 +222,27 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
       detail: code ? `Area ${code}` : '',
     }
   }
+  if (layerId.endsWith('-ogwells')) {
+    const name = text(props.name)
+    const id = text(props.id)
+    return {
+      label: name || id || title,
+      detail: [
+        id && name ? `API ${id}` : '',
+        text(props.o),
+        text(props.cty),
+        text(props.st) ? `Status ${text(props.st)}` : '',
+        text(props.use),
+        text(props.dep) ? `Depth ${text(props.dep)}` : '',
+      ].filter(Boolean).join(' · '),
+    }
+  }
+  if (layerId.endsWith('-springs')) {
+    return {
+      label: text(props.name) || title,
+      detail: [text(props.cty), text(props.st) ? `Magnitude ${text(props.st)}` : ''].filter(Boolean).join(' · '),
+    }
+  }
   const right = text(props.wr || props.wrs || props.sid || props.id)
   const source = text(props.src)
   const owner = text(props.o)
