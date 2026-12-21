@@ -557,7 +557,7 @@ export function aboutDocument(input: AboutLayerRef[] | AboutInput): AboutDocumen
     ]),
     section('Tax lots and assessor', [
       'Tax Lots / Assessor starts off. Turn it on to draw open public tax lots from zoom 13 and to read parcel id, acres, assessed values, tax class, and public owner or situs where the state publishes them. What\'s here asks for the tax lot at the point even when the layer is off. Mailing addresses, phones, and emails stay out.',
-      'Montana, Utah, Washington, Wyoming, Wisconsin, North Carolina, and Nevada publish statewide cadastral attributes. Idaho, Colorado, Oregon, Minnesota, and New York publish county-gated or participating-county lots. Arizona, California, Indiana, Ohio, Virginia, and Pennsylvania publish parcel geometry and a parcel number. Nebraska publishes parcel id, acres, situs, and assessed values. North Dakota publishes parcel id, acres, and county. New Mexico, Texas, Kansas, South Dakota, Oklahoma, Florida, Michigan, and the remaining states keep the federal layers while a free statewide assessor feed is coming soon.',
+      'Montana, Utah, Washington, Wyoming, Wisconsin, North Carolina, Nevada, Massachusetts, Connecticut, Vermont, and West Virginia publish statewide cadastral attributes. Idaho, Colorado, Oregon, Minnesota, New York, and Maine publish county-gated or participating-county lots. Arizona, California, Indiana, Ohio, Virginia, Pennsylvania, Delaware, and New Hampshire publish parcel geometry and a parcel number. Nebraska, New Jersey, and Maryland publish parcel id, acres, situs, and assessed values. North Dakota publishes parcel id, acres, and county. New Mexico, Texas, Kansas, South Dakota, Oklahoma, Florida, Michigan, Rhode Island, and the remaining states keep the federal layers while a free statewide assessor feed is coming soon.',
     ]),
     section('Parcels', [
       familyStates(layers, states, layer => layer.sourceLayer === 'parcels' || layer.id.endsWith('-parcels'))
@@ -573,7 +573,7 @@ export function aboutDocument(input: AboutLayerRef[] | AboutInput): AboutDocumen
       'New Mexico has no clean public statewide parcel REST service. RGIS has no statewide property lines. The Office of the State Engineer parcel folder requires a token. The University of New Mexico parcel layer is a campus extract. County rolls stay with the county offices.',
       'California parcels are the Department of Water Resources assessor layer. The public layer publishes parcel number, county, and situs. Owner names are absent from that layer.',
       'Nevada parcels are the Department of Transportation statewide compilation dated 2018-12-31. The public layer publishes parcel number, owner, acres, county, and situs.',
-      'Wisconsin, Minnesota, Indiana, Ohio, North Carolina, Virginia, New York, Pennsylvania, Nebraska, North Dakota, Nevada, Arizona, and California parcels load from the public statewide service for the current view.',
+      'Wisconsin, Minnesota, Indiana, Ohio, North Carolina, Virginia, New York, Pennsylvania, Nebraska, North Dakota, Nevada, Arizona, California, New Jersey, Maryland, Delaware, West Virginia, Vermont, New Hampshire, Maine, Massachusetts, and Connecticut parcels load from the public statewide service for the current view.',
       MISSING_COUNTIES_NOTE,
     ]),
     section('Public land', [

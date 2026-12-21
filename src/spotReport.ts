@@ -6,6 +6,7 @@ import { safeHttpsUrl } from './huntAccess'
 import { wildlifeAccessSpotLabel } from './wildlifeAccess'
 import { infraSpotLabel, isInfraLayer } from './infraLayers'
 import { isZoningLayer, zoningSpotLabel } from './zoningLayers'
+import { isNortheastLayer, northeastSpotLabel } from './northeastLayers'
 
 export type SpotGroup =
   | 'water'
@@ -33,6 +34,7 @@ export type SpotGroup =
   | 'migration'
   | 'infra'
   | 'zoning'
+  | 'oil'
 
 export interface SpotFeature {
   layerId: string
@@ -75,6 +77,7 @@ const HEADING: Record<SpotGroup, string> = {
   migration: 'Migration corridor',
   infra: 'Infrastructure',
   zoning: 'Zoning',
+  oil: 'Oil and gas',
 }
 
 function text(value: unknown): string {
@@ -109,6 +112,7 @@ export function spotGroup(feature: SpotFeature): SpotGroup {
   if (source === 'migration' || id.endsWith('-migration')) return 'migration'
   if (isInfraLayer(id) || source === 'transmission' || source === 'substations' || source === 'pipelines' || source === 'rail' || source === 'cell-towers' || source === 'airports' || source === 'fire-stations' || source === 'hospitals') return 'infra'
   if (isZoningLayer(id) || source === 'zoning') return 'zoning'
+  if (source === 'oilgas' || id.endsWith('-oil-gas')) return 'oil'
   return 'water'
 }
 
@@ -214,7 +218,8 @@ function rowLabel(group: SpotGroup, props: Record<string, unknown>, title: strin
   }
   if (group === 'infra') return infraSpotLabel(layerId, props, title)
   if (group === 'zoning') return zoningSpotLabel(props)
-  if (/-(basins|districts|aquifers|areas)$/.test(layerId)) {
+  if (group === 'oil' || isNortheastLayer(layerId)) return northeastSpotLabel(props, title)
+  if (/-(basins|districts|aquifers|areas|pinelands|highlands)$/.test(layerId)) {
     const name = text(props.name)
     const code = text(props.b)
     return {

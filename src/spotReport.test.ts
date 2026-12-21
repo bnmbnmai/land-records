@@ -50,6 +50,7 @@ describe('spot report', () => {
     expect(spotGroup(sample('plss-grid', 'plss'))).toBe('survey')
     expect(spotGroup(sample('infra-transmission', 'transmission'))).toBe('infra')
     expect(spotGroup(sample('zoning', 'zoning'))).toBe('zoning')
+    expect(spotGroup(sample('pa-oil-gas', 'oilgas'))).toBe('oil')
   })
 
   it('labels a basin or district with the published name', () => {

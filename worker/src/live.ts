@@ -65,10 +65,10 @@ export function normalizeLiveProperties(layerId: string, raw: Record<string, unk
     props.pid = text(attrs.PARCEL_APN) || text(attrs.TAXAPN)
     props.cty = text(attrs.COUNTYNAME)
   } else if (layerId.endsWith('-parcels')) {
-    props.pid = text(attrs.GISID || attrs.PARCELID || attrs.state_pin || attrs.parcel_id || attrs.StateParcelID || attrs.parno || attrs.PARCELID || attrs.PRINT_KEY || attrs.PIN || attrs.pid)
-    props.o = text(attrs.Ownership || attrs.OWNERNME1 || attrs.owner_name || attrs.ownname || attrs.PRIMARY_OWNER || attrs.o)
-    props.ac = text(attrs.CalculatedAcres || attrs.GISACRES || attrs.acres_poly || attrs.LandArea || attrs.gisacres || attrs.ACRES || attrs.ac)
-    props.cty = text(attrs.CountyName || attrs.CONAME || attrs.co_name || attrs.tax_county || attrs.County || attrs.cntyname || attrs.LOCALITY || attrs.COUNTY_NAME || attrs.Source || attrs.cty)
+    props.pid = text(attrs.GISID || attrs.PARCELID || attrs.state_pin || attrs.parcel_id || attrs.StateParcelID || attrs.parno || attrs.PARCELID || attrs.PRINT_KEY || attrs.PIN || attrs.pid || attrs.PAMS_PIN || attrs.ACCTID || attrs.GISPID || attrs.SPAN || attrs.MAP_PAR_ID || attrs.Parcel_ID || attrs.STATE_ID)
+    props.o = text(attrs.Ownership || attrs.OWNERNME1 || attrs.owner_name || attrs.ownname || attrs.PRIMARY_OWNER || attrs.o || attrs.OWNER1 || attrs.Owner || attrs.FullOwnerName)
+    props.ac = text(attrs.CalculatedAcres || attrs.GISACRES || attrs.acres_poly || attrs.LandArea || attrs.gisacres || attrs.ACRES || attrs.ac || attrs.CALC_ACRE || attrs.POLYACRES || attrs.LOT_SIZE || attrs.ACRESGL || attrs.Land_Acres)
+    props.cty = text(attrs.CountyName || attrs.CONAME || attrs.co_name || attrs.tax_county || attrs.County || attrs.cntyname || attrs.LOCALITY || attrs.COUNTY_NAME || attrs.Source || attrs.cty || attrs.COUNTY || attrs.JURSCODE || attrs.TOWN || attrs.town || attrs.CITY || attrs.Town_Name)
   } else if (layerId === 'tx-wells') {
     props.id = text(attrs.StateWellNumber)
     props.o = text(attrs.OwnerName)
